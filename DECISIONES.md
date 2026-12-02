@@ -1,0 +1,12 @@
+# Decisiones · PP04
+
+1. **Sin inquilino de prueba, datos sintéticos con el formato real.** `scripts/generar_demo.py` escribe exactamente lo que devuelven Graph v1.0 (`users`, `reports/authenticationMethods/userRegistrationDetails`, `identity/conditionalAccess/policies`, `roleManagement/directory/roleAssignments?$expand=principal,roleDefinition`, `users/{id}/mailFolders/inbox/messageRules`) y `Get-AdminAuditLogConfig`, `Get-HostedOutboundSpamFilterPolicy` y `Get-RemoteDomain` con `ConvertTo-Json`. Los parsers leen igual datos reales y sintéticos.
+2. **Lo sembrado** (Clínica Dental Brisa, 18 usuarios activos): 3 usuarios sin MFA, 1 administrador global sin MFA (el proveedor de informática), 2 reglas de reenvío a buzones personales y 1 interna (que no cuenta), MFA para todos en modo informe, bloqueo de autenticación heredada desactivado, reenvío automático externo permitido, DMARC p=none sin DKIM, certificado a 17 días y RDP abierto. También una cuenta deshabilitada y un invitado, que no deben contar.
+3. **«Modo informe» no es «aplicado».** Una política de acceso condicional en `enabledForReportingButNotEnforced` queda como «parcial»: es el error más común y el que una aseguradora no acepta.
+4. **Admin sin MFA = no cumple aunque haya política para admins**: sin método registrado, quien tenga la contraseña puede registrar el suyo primero.
+5. **Conectores con urllib, sin el SDK de Graph**: menos dependencias y control total de que solo hay GET. Escritos y probados con un transporte falso; no se han ejecutado contra un inquilino real (no hay uno de prueba).
+6. **Comprobaciones externas pasivas** (DNS, una conexión TLS normal, Shodan InternetDB). Validadas con jeiperdservices.com, dominio de Jeremy. Se descubrió que el DNS local de esta máquina devolvía MX falsos para ese dominio; por eso se usan resolvedores públicos.
+7. **32 preguntas propias** que cubren lo que preguntan los cuestionarios de pymes (MFA, cuentas, correo, equipos, red, copias, personas, incidentes, datos). No son de ninguna aseguradora concreta: cada póliza se mapea a estas claves.
+8. **Lo que no se puede leer se declara con adjunto** (EDR, copias, formación, pagos) y el informe lo marca como «declaración», distinto de lo comprobado.
+9. **PDF con Playwright** (sin WeasyPrint): mismo motor que en PP10 y PP18, sin dependencias nativas en Windows.
+10. **El visor en vivo es estático** (tabla con filtro por estado): no hay que subir datos de nadie a ningún servidor.

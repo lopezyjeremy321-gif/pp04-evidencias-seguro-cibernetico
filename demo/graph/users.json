@@ -1,0 +1,295 @@
+{
+ "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users(id,displayName,userPrincipalName,mail,jobTitle,accountEnabled,userType,assignedLicenses)",
+ "value": [
+  {
+   "id": "72ea235a-6d8d-527e-84db-d51f31a49e66",
+   "displayName": "Ana Pérez",
+   "userPrincipalName": "ana.perez@clinicadentalbrisa.example",
+   "mail": "ana.perez@clinicadentalbrisa.example",
+   "jobTitle": "Gerente",
+   "accountEnabled": true,
+   "userType": "Member",
+   "assignedLicenses": [
+    {
+     "skuId": "f245ecc8-75af-4f8e-b61f-27d8114de5f3",
+     "disabledPlans": []
+    }
+   ]
+  },
+  {
+   "id": "09fb48ff-bd7e-506c-a244-860b70927665",
+   "displayName": "Dr. Luis Vega",
+   "userPrincipalName": "dr.luis.vega@clinicadentalbrisa.example",
+   "mail": "dr.luis.vega@clinicadentalbrisa.example",
+   "jobTitle": "Odontólogo titular",
+   "accountEnabled": true,
+   "userType": "Member",
+   "assignedLicenses": [
+    {
+     "skuId": "f245ecc8-75af-4f8e-b61f-27d8114de5f3",
+     "disabledPlans": []
+    }
+   ]
+  },
+  {
+   "id": "21e16828-758b-5cc0-bf8b-116cfcc15a7b",
+   "displayName": "Dra. Marta Ríos",
+   "userPrincipalName": "dra.marta.rios@clinicadentalbrisa.example",
+   "mail": "dra.marta.rios@clinicadentalbrisa.example",
+   "jobTitle": "Ortodoncista",
+   "accountEnabled": true,
+   "userType": "Member",
+   "assignedLicenses": [
+    {
+     "skuId": "f245ecc8-75af-4f8e-b61f-27d8114de5f3",
+     "disabledPlans": []
+    }
+   ]
+  },
+  {
+   "id": "398880de-554c-5a7b-a2c2-ab72f33330d0",
+   "displayName": "Dr. Pablo Soto",
+   "userPrincipalName": "dr.pablo.soto@clinicadentalbrisa.example",
+   "mail": "dr.pablo.soto@clinicadentalbrisa.example",
+   "jobTitle": "Endodoncista",
+   "accountEnabled": true,
+   "userType": "Member",
+   "assignedLicenses": [
+    {
+     "skuId": "f245ecc8-75af-4f8e-b61f-27d8114de5f3",
+     "disabledPlans": []
+    }
+   ]
+  },
+  {
+   "id": "f1a11274-8c84-53d7-8374-a3850dc501a3",
+   "displayName": "Recepción",
+   "userPrincipalName": "recepcion@clinicadentalbrisa.example",
+   "mail": "recepcion@clinicadentalbrisa.example",
+   "jobTitle": "Buzón compartido con licencia",
+   "accountEnabled": true,
+   "userType": "Member",
+   "assignedLicenses": [
+    {
+     "skuId": "f245ecc8-75af-4f8e-b61f-27d8114de5f3",
+     "disabledPlans": []
+    }
+   ]
+  },
+  {
+   "id": "866a1959-36ce-5a5c-8836-bec94d7387f0",
+   "displayName": "Carla Méndez",
+   "userPrincipalName": "carla.mendez@clinicadentalbrisa.example",
+   "mail": "carla.mendez@clinicadentalbrisa.example",
+   "jobTitle": "Recepcionista",
+   "accountEnabled": true,
+   "userType": "Member",
+   "assignedLicenses": [
+    {
+     "skuId": "f245ecc8-75af-4f8e-b61f-27d8114de5f3",
+     "disabledPlans": []
+    }
+   ]
+  },
+  {
+   "id": "6463b437-80e9-5945-9244-a3de79e04cbb",
+   "displayName": "José Ortiz",
+   "userPrincipalName": "jose.ortiz@clinicadentalbrisa.example",
+   "mail": "jose.ortiz@clinicadentalbrisa.example",
+   "jobTitle": "Recepcionista",
+   "accountEnabled": true,
+   "userType": "Member",
+   "assignedLicenses": [
+    {
+     "skuId": "f245ecc8-75af-4f8e-b61f-27d8114de5f3",
+     "disabledPlans": []
+    }
+   ]
+  },
+  {
+   "id": "c0f9cee2-ddbc-5209-af32-59778913cb5e",
+   "displayName": "Facturación",
+   "userPrincipalName": "facturacion@clinicadentalbrisa.example",
+   "mail": "facturacion@clinicadentalbrisa.example",
+   "jobTitle": "Cobros y seguros dentales",
+   "accountEnabled": true,
+   "userType": "Member",
+   "assignedLicenses": [
+    {
+     "skuId": "f245ecc8-75af-4f8e-b61f-27d8114de5f3",
+     "disabledPlans": []
+    }
+   ]
+  },
+  {
+   "id": "935f82ea-6b3f-57c5-a414-bdf26ed6eb9e",
+   "displayName": "Lucía Ramos",
+   "userPrincipalName": "lucia.ramos@clinicadentalbrisa.example",
+   "mail": "lucia.ramos@clinicadentalbrisa.example",
+   "jobTitle": "Higienista",
+   "accountEnabled": true,
+   "userType": "Member",
+   "assignedLicenses": [
+    {
+     "skuId": "f245ecc8-75af-4f8e-b61f-27d8114de5f3",
+     "disabledPlans": []
+    }
+   ]
+  },
+  {
+   "id": "8ed6003c-1cdd-57cf-8e56-4fe8ee52693b",
+   "displayName": "Diego Cruz",
+   "userPrincipalName": "diego.cruz@clinicadentalbrisa.example",
+   "mail": "diego.cruz@clinicadentalbrisa.example",
+   "jobTitle": "Higienista",
+   "accountEnabled": true,
+   "userType": "Member",
+   "assignedLicenses": [
+    {
+     "skuId": "f245ecc8-75af-4f8e-b61f-27d8114de5f3",
+     "disabledPlans": []
+    }
+   ]
+  },
+  {
+   "id": "4e172bfd-5b5a-5a17-8111-ac05c7bc7bf7",
+   "displayName": "Sofía León",
+   "userPrincipalName": "sofia.leon@clinicadentalbrisa.example",
+   "mail": "sofia.leon@clinicadentalbrisa.example",
+   "jobTitle": "Asistente dental",
+   "accountEnabled": true,
+   "userType": "Member",
+   "assignedLicenses": [
+    {
+     "skuId": "f245ecc8-75af-4f8e-b61f-27d8114de5f3",
+     "disabledPlans": []
+    }
+   ]
+  },
+  {
+   "id": "d0f1609c-2623-550a-90dc-6bf8113260fc",
+   "displayName": "Mateo Gil",
+   "userPrincipalName": "mateo.gil@clinicadentalbrisa.example",
+   "mail": "mateo.gil@clinicadentalbrisa.example",
+   "jobTitle": "Asistente dental",
+   "accountEnabled": true,
+   "userType": "Member",
+   "assignedLicenses": [
+    {
+     "skuId": "f245ecc8-75af-4f8e-b61f-27d8114de5f3",
+     "disabledPlans": []
+    }
+   ]
+  },
+  {
+   "id": "168d1697-2aa1-5242-bd6c-fd380b9a0a4a",
+   "displayName": "Valeria Paz",
+   "userPrincipalName": "valeria.paz@clinicadentalbrisa.example",
+   "mail": "valeria.paz@clinicadentalbrisa.example",
+   "jobTitle": "Asistente dental",
+   "accountEnabled": true,
+   "userType": "Member",
+   "assignedLicenses": [
+    {
+     "skuId": "f245ecc8-75af-4f8e-b61f-27d8114de5f3",
+     "disabledPlans": []
+    }
+   ]
+  },
+  {
+   "id": "487a0199-9b27-5691-a233-e64d41b61bd6",
+   "displayName": "Andrés Mora",
+   "userPrincipalName": "andres.mora@clinicadentalbrisa.example",
+   "mail": "andres.mora@clinicadentalbrisa.example",
+   "jobTitle": "Técnico de rayos X",
+   "accountEnabled": true,
+   "userType": "Member",
+   "assignedLicenses": [
+    {
+     "skuId": "f245ecc8-75af-4f8e-b61f-27d8114de5f3",
+     "disabledPlans": []
+    }
+   ]
+  },
+  {
+   "id": "f06660fb-b9b8-5ad0-abf7-c79563641347",
+   "displayName": "Paula Navas",
+   "userPrincipalName": "paula.navas@clinicadentalbrisa.example",
+   "mail": "paula.navas@clinicadentalbrisa.example",
+   "jobTitle": "Coordinadora de citas",
+   "accountEnabled": true,
+   "userType": "Member",
+   "assignedLicenses": [
+    {
+     "skuId": "f245ecc8-75af-4f8e-b61f-27d8114de5f3",
+     "disabledPlans": []
+    }
+   ]
+  },
+  {
+   "id": "52ecda2b-622e-5440-8071-44896e6b06e7",
+   "displayName": "Soporte TI (externo)",
+   "userPrincipalName": "it.externo@clinicadentalbrisa.example",
+   "mail": "it.externo@clinicadentalbrisa.example",
+   "jobTitle": "Proveedor de informática",
+   "accountEnabled": true,
+   "userType": "Member",
+   "assignedLicenses": [
+    {
+     "skuId": "f245ecc8-75af-4f8e-b61f-27d8114de5f3",
+     "disabledPlans": []
+    }
+   ]
+  },
+  {
+   "id": "aadb3f62-90c3-5357-a85a-68e484540993",
+   "displayName": "Admin Brisa",
+   "userPrincipalName": "admin.brisa@clinicadentalbrisa.example",
+   "mail": "admin.brisa@clinicadentalbrisa.example",
+   "jobTitle": "Cuenta de administración",
+   "accountEnabled": true,
+   "userType": "Member",
+   "assignedLicenses": [
+    {
+     "skuId": "f245ecc8-75af-4f8e-b61f-27d8114de5f3",
+     "disabledPlans": []
+    }
+   ]
+  },
+  {
+   "id": "91011531-61ae-53e5-9ae7-588310ccc189",
+   "displayName": "Contabilidad",
+   "userPrincipalName": "contabilidad@clinicadentalbrisa.example",
+   "mail": "contabilidad@clinicadentalbrisa.example",
+   "jobTitle": "Contadora externa",
+   "accountEnabled": true,
+   "userType": "Member",
+   "assignedLicenses": [
+    {
+     "skuId": "f245ecc8-75af-4f8e-b61f-27d8114de5f3",
+     "disabledPlans": []
+    }
+   ]
+  },
+  {
+   "id": "6e78e075-d55e-525c-942d-585231dd5b55",
+   "displayName": "Rosa Bello (baja)",
+   "userPrincipalName": "rosa.bello@clinicadentalbrisa.example",
+   "mail": null,
+   "jobTitle": "Recepcionista (baja 2025)",
+   "accountEnabled": false,
+   "userType": "Member",
+   "assignedLicenses": []
+  },
+  {
+   "id": "6ff9fd87-46c4-5973-badb-39009467e9db",
+   "displayName": "Laboratorio Dental Sur (invitado)",
+   "userPrincipalName": "pedidos_labsur.example#EXT#@clinicadentalbrisa.example",
+   "mail": "pedidos@labsur.example",
+   "jobTitle": null,
+   "accountEnabled": true,
+   "userType": "Guest",
+   "assignedLicenses": []
+  }
+ ]
+}

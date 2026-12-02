@@ -1,0 +1,16 @@
+[
+ {
+  "fecha": "2026-11-20",
+  "que": "Base de datos del software dental (citas, fichas, facturación) desde la copia del NAS de la noche anterior",
+  "que_en": "Practice-software database (appointments, charts, billing) from the previous night's NAS backup",
+  "donde": "Máquina virtual de prueba, aislada de la red de la clínica",
+  "inicio": "2026-11-20T19:05:00",
+  "fin": "2026-11-20T19:52:00",
+  "verificado_por": "Ana Pérez, gerente (demo)",
+  "comprobacion": "Se abrieron 5 fichas de pacientes y la agenda del 19/11; coinciden con producción.",
+  "comprobacion_en": "Five patient charts and the 11/19 schedule were opened; they match production.",
+  "resultado": "ok",
+  "adjunto": null,
+  "nota": "DEMO: registro inventado para mostrar el formato."
+ }
+]

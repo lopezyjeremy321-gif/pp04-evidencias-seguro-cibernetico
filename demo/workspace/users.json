@@ -1,0 +1,57 @@
+{
+ "kind": "admin#directory#users",
+ "users": [
+  {
+   "kind": "admin#directory#user",
+   "primaryEmail": "marta@consultoriobahia.example",
+   "name": {
+    "fullName": "Marta Bahía"
+   },
+   "isAdmin": true,
+   "isDelegatedAdmin": false,
+   "isEnrolledIn2Sv": true,
+   "isEnforcedIn2Sv": false,
+   "suspended": false,
+   "archived": false
+  },
+  {
+   "kind": "admin#directory#user",
+   "primaryEmail": "luis@consultoriobahia.example",
+   "name": {
+    "fullName": "Luis Bahía"
+   },
+   "isAdmin": false,
+   "isDelegatedAdmin": false,
+   "isEnrolledIn2Sv": false,
+   "isEnforcedIn2Sv": false,
+   "suspended": false,
+   "archived": false
+  },
+  {
+   "kind": "admin#directory#user",
+   "primaryEmail": "admin2@consultoriobahia.example",
+   "name": {
+    "fullName": "Admin Dos"
+   },
+   "isAdmin": true,
+   "isDelegatedAdmin": false,
+   "isEnrolledIn2Sv": false,
+   "isEnforcedIn2Sv": false,
+   "suspended": false,
+   "archived": false
+  },
+  {
+   "kind": "admin#directory#user",
+   "primaryEmail": "baja@consultoriobahia.example",
+   "name": {
+    "fullName": "Ex Empleado"
+   },
+   "isAdmin": false,
+   "isDelegatedAdmin": false,
+   "isEnrolledIn2Sv": false,
+   "isEnforcedIn2Sv": false,
+   "suspended": true,
+   "archived": false
+  }
+ ]
+}

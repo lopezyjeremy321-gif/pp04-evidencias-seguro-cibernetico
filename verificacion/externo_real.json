@@ -1,0 +1,55 @@
+{
+ "dominio": "jeiperdservices.com",
+ "fecha": "2026-12-02T10:47:56",
+ "fuente": "consultas reales (DNS, TLS, InternetDB)",
+ "spf": {
+  "registro": "v=spf1 include:zohomail.com -all",
+  "estado": "ok"
+ },
+ "dmarc": {
+  "registro": "v=DMARC1; p=quarantine; rua=mailto:[oculto]",
+  "politica": "quarantine"
+ },
+ "dkim": {
+  "selectores_encontrados": [
+   "zmail"
+  ],
+  "probados": [
+   "selector1",
+   "selector2",
+   "google",
+   "default",
+   "k1",
+   "s1",
+   "s2",
+   "dkim",
+   "zmail",
+   "mail",
+   "smtp"
+  ]
+ },
+ "mx": [
+  "mx.zoho.com",
+  "mx2.zoho.com",
+  "mx3.zoho.com"
+ ],
+ "tls": {
+  "host": "jeiperdservices.com",
+  "protocolo": "TLSv1.3",
+  "emisor": "Let's Encrypt",
+  "caduca": "2027-02-06T18:34:22+00:00",
+  "dias_restantes": 66
+ },
+ "internetdb": {
+  "ip": "216.198.79.1",
+  "ports": [
+   80,
+   443
+  ],
+  "vulns": [],
+  "hostnames": [
+   "e8angels.com",
+   "no-sni.vercel-infra.com"
+  ]
+ }
+}

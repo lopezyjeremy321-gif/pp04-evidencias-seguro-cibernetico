@@ -1,0 +1,10 @@
+[
+ {
+  "Name": "Default",
+  "Identity": "Default",
+  "IsDefault": true,
+  "AutoForwardingMode": "On",
+  "RecipientLimitExternalPerHour": 0,
+  "ActionWhenThresholdReached": "BlockUserForToday"
+ }
+]

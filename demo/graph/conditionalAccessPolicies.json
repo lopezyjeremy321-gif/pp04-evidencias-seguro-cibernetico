@@ -1,0 +1,127 @@
+{
+ "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#identity/conditionalAccess/policies",
+ "value": [
+  {
+   "id": "d59bb66e-d165-5b3c-98c9-c84e1bba2bd7",
+   "displayName": "CA01 - MFA para administradores",
+   "state": "enabled",
+   "createdDateTime": "2024-03-11T15:02:10Z",
+   "conditions": {
+    "users": {
+     "includeUsers": [],
+     "excludeUsers": [],
+     "includeRoles": [
+      "62e90394-69f5-4237-9190-012177145e10",
+      "29232cdf-9323-42fd-ade2-1d097af3e4de"
+     ],
+     "excludeRoles": [],
+     "includeGroups": [],
+     "excludeGroups": []
+    },
+    "applications": {
+     "includeApplications": [
+      "All"
+     ],
+     "excludeApplications": []
+    },
+    "clientAppTypes": [
+     "all"
+    ],
+    "platforms": null,
+    "locations": null,
+    "signInRiskLevels": [],
+    "userRiskLevels": []
+   },
+   "grantControls": {
+    "operator": "OR",
+    "builtInControls": [
+     "mfa"
+    ],
+    "customAuthenticationFactors": [],
+    "termsOfUse": []
+   },
+   "sessionControls": null
+  },
+  {
+   "id": "8e1056b8-628e-53cd-b912-abe3a0ab51bd",
+   "displayName": "CA02 - MFA para todos los usuarios",
+   "state": "enabledForReportingButNotEnforced",
+   "createdDateTime": "2024-03-11T15:02:10Z",
+   "conditions": {
+    "users": {
+     "includeUsers": [
+      "All"
+     ],
+     "excludeUsers": [],
+     "includeRoles": [],
+     "excludeRoles": [],
+     "includeGroups": [],
+     "excludeGroups": []
+    },
+    "applications": {
+     "includeApplications": [
+      "All"
+     ],
+     "excludeApplications": []
+    },
+    "clientAppTypes": [
+     "all"
+    ],
+    "platforms": null,
+    "locations": null,
+    "signInRiskLevels": [],
+    "userRiskLevels": []
+   },
+   "grantControls": {
+    "operator": "OR",
+    "builtInControls": [
+     "mfa"
+    ],
+    "customAuthenticationFactors": [],
+    "termsOfUse": []
+   },
+   "sessionControls": null
+  },
+  {
+   "id": "bc1548ab-2caf-5fca-91a9-ab3681e23dac",
+   "displayName": "CA03 - Bloquear autenticación heredada",
+   "state": "disabled",
+   "createdDateTime": "2024-03-11T15:02:10Z",
+   "conditions": {
+    "users": {
+     "includeUsers": [
+      "All"
+     ],
+     "excludeUsers": [],
+     "includeRoles": [],
+     "excludeRoles": [],
+     "includeGroups": [],
+     "excludeGroups": []
+    },
+    "applications": {
+     "includeApplications": [
+      "All"
+     ],
+     "excludeApplications": []
+    },
+    "clientAppTypes": [
+     "exchangeActiveSync",
+     "other"
+    ],
+    "platforms": null,
+    "locations": null,
+    "signInRiskLevels": [],
+    "userRiskLevels": []
+   },
+   "grantControls": {
+    "operator": "OR",
+    "builtInControls": [
+     "block"
+    ],
+    "customAuthenticationFactors": [],
+    "termsOfUse": []
+   },
+   "sessionControls": null
+  }
+ ]
+}

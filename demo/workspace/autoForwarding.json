@@ -1,0 +1,10 @@
+{
+ "luis@consultoriobahia.example": {
+  "enabled": true,
+  "emailAddress": "luis.casa@gmail.example",
+  "disposition": "leaveInInbox"
+ },
+ "marta@consultoriobahia.example": {
+  "enabled": false
+ }
+}

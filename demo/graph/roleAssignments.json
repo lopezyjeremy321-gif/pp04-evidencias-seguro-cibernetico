@@ -1,0 +1,56 @@
+{
+ "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#roleManagement/directory/roleAssignments(principal(),roleDefinition())",
+ "value": [
+  {
+   "id": "fcdb7d2f-3ce8-5237-ad55-47fee0c9075b",
+   "principalId": "aadb3f62-90c3-5357-a85a-68e484540993",
+   "roleDefinitionId": "62e90394-69f5-4237-9190-012177145e10",
+   "directoryScopeId": "/",
+   "principal": {
+    "@odata.type": "#microsoft.graph.user",
+    "id": "aadb3f62-90c3-5357-a85a-68e484540993",
+    "displayName": "Admin Brisa",
+    "userPrincipalName": "admin.brisa@clinicadentalbrisa.example"
+   },
+   "roleDefinition": {
+    "id": "62e90394-69f5-4237-9190-012177145e10",
+    "displayName": "Global Administrator",
+    "isBuiltIn": true
+   }
+  },
+  {
+   "id": "14983479-30ab-5b1e-a209-71be3c48da3f",
+   "principalId": "52ecda2b-622e-5440-8071-44896e6b06e7",
+   "roleDefinitionId": "62e90394-69f5-4237-9190-012177145e10",
+   "directoryScopeId": "/",
+   "principal": {
+    "@odata.type": "#microsoft.graph.user",
+    "id": "52ecda2b-622e-5440-8071-44896e6b06e7",
+    "displayName": "Soporte TI (externo)",
+    "userPrincipalName": "it.externo@clinicadentalbrisa.example"
+   },
+   "roleDefinition": {
+    "id": "62e90394-69f5-4237-9190-012177145e10",
+    "displayName": "Global Administrator",
+    "isBuiltIn": true
+   }
+  },
+  {
+   "id": "b6834720-d761-5e0f-a597-f6b3909de7ec",
+   "principalId": "72ea235a-6d8d-527e-84db-d51f31a49e66",
+   "roleDefinitionId": "29232cdf-9323-42fd-ade2-1d097af3e4de",
+   "directoryScopeId": "/",
+   "principal": {
+    "@odata.type": "#microsoft.graph.user",
+    "id": "72ea235a-6d8d-527e-84db-d51f31a49e66",
+    "displayName": "Ana Pérez",
+    "userPrincipalName": "ana.perez@clinicadentalbrisa.example"
+   },
+   "roleDefinition": {
+    "id": "29232cdf-9323-42fd-ade2-1d097af3e4de",
+    "displayName": "Exchange Administrator",
+    "isBuiltIn": true
+   }
+  }
+ ]
+}

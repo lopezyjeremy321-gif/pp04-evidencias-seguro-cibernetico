@@ -1,0 +1,26 @@
+{
+ "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('f1a11274-8c84-53d7-8374-a3850dc501a3')/mailFolders('inbox')/messageRules",
+ "value": [
+  {
+   "id": "0f967a74-a0f8-5f22-afd9-b384=",
+   "displayName": "Copia al móvil",
+   "sequence": 1,
+   "isEnabled": true,
+   "hasError": false,
+   "isReadOnly": false,
+   "conditions": {},
+   "exceptions": {},
+   "actions": {
+    "forwardTo": [
+     {
+      "emailAddress": {
+       "name": "recepcion.brisa@gmail.example",
+       "address": "recepcion.brisa@gmail.example"
+      }
+     }
+    ],
+    "stopProcessingRules": false
+   }
+  }
+ ]
+}

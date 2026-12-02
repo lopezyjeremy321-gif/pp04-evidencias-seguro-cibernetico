@@ -1,0 +1,15 @@
+{
+ "axe": {
+  "/ light": [],
+  "/es/ light": [],
+  "/ dark": [],
+  "/es/ dark": []
+ },
+ "filtro_teclado": {
+  "visibles": 16,
+  "estado": "Mostrando 16 preguntas"
+ },
+ "movil_sin_scroll_horizontal /": true,
+ "movil_sin_scroll_horizontal /es/": true,
+ "axe_total": 0
+}

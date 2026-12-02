@@ -1,0 +1,44 @@
+{
+ "dominio": "clinicadentalbrisa.example",
+ "fuente": "SINTÉTICO (el dominio de la demo no existe); mismo formato que evidencia/externo.py",
+ "spf": {
+  "registro": "v=spf1 include:spf.protection.outlook.com ~all",
+  "estado": "ok"
+ },
+ "dmarc": {
+  "registro": "v=DMARC1; p=none; rua=mailto:dmarc@clinicadentalbrisa.example",
+  "politica": "none"
+ },
+ "dkim": {
+  "selectores_encontrados": [],
+  "probados": [
+   "selector1",
+   "selector2",
+   "google",
+   "default",
+   "k1"
+  ]
+ },
+ "mx": [
+  "clinicadentalbrisa-example.mail.protection.outlook.com"
+ ],
+ "tls": {
+  "host": "www.clinicadentalbrisa.example",
+  "protocolo": "TLSv1.3",
+  "emisor": "R11",
+  "caduca": "2026-12-19T23:59:59Z",
+  "dias_restantes": 17
+ },
+ "internetdb": {
+  "ip": "203.0.113.47",
+  "ports": [
+   443,
+   3389
+  ],
+  "vulns": [],
+  "hostnames": [
+   "remoto.clinicadentalbrisa.example"
+  ],
+  "nota": "RDP del software dental"
+ }
+}

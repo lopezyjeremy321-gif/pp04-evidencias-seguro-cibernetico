@@ -1,0 +1,6 @@
+# PP04 · Cyber insurance readiness evidence pack (read-only Microsoft 365 / Google Workspace)
+> Answer your cyber insurance questionnaire with evidence: read-only checks of MFA, admins, mail forwarding and audit logs in Microsoft 365 or Google Workspace, external domain checks, a restore-test record and an incident response plan, in English and Spanish.
+
+- Demo: synthetic tenant "Clínica Dental Brisa (demo)", 18 users: 4 without MFA (1 global admin), 2 external forwarding rules, 32 insurer questions mapped.
+- Not insurance advice; no guarantee of coverage. Read-only.
+- Contact: jeremy@jeiperdservices.com · Code: https://github.com/lopezyjeremy321-gif/pp04-evidencias-seguro-cibernetico

@@ -1,0 +1,4 @@
+{
+ "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('09fb48ff-bd7e-506c-a244-860b70927665')/mailFolders('inbox')/messageRules",
+ "value": []
+}

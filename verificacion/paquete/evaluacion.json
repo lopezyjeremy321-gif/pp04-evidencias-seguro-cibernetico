@@ -1,0 +1,788 @@
+[
+ {
+  "estado": "parcial",
+  "detalle": {
+   "es": "La política «MFA para todos» existe pero está en modo informe: no se aplica.",
+   "en": "The “MFA for all” policy exists but is report-only: it is not enforced."
+  },
+  "evidencia": "graph/conditionalAccessPolicies.json",
+  "id": "Q01",
+  "tema": "mfa",
+  "pregunta": {
+   "es": "¿Se exige MFA para acceder al correo electrónico, también desde la web y el móvil?",
+   "en": "Is MFA required for email access, including web and mobile?"
+  },
+  "tipo": "auto",
+  "clave": "mfa_correo",
+  "arreglo": {
+   "es": "Pasar la política «MFA para todos» de modo informe a activada, después de registrar el MFA de todos.",
+   "en": "Switch the “MFA for all users” policy from report-only to on, after everyone has registered MFA."
+  }
+ },
+ {
+  "estado": "no_cumple",
+  "detalle": {
+   "es": "4 de 18 usuarios activos sin MFA: recepcion, jose.ortiz, mateo.gil, it.externo.",
+   "en": "4 of 18 active users without MFA: recepcion, jose.ortiz, mateo.gil, it.externo."
+  },
+  "evidencia": {
+   "archivo": "graph/userRegistrationDetails.json",
+   "filas": [
+    {
+     "upn": "recepcion@clinicadentalbrisa.example",
+     "nombre": "Recepción",
+     "cargo": "Buzón compartido con licencia",
+     "admin": false,
+     "roles": []
+    },
+    {
+     "upn": "jose.ortiz@clinicadentalbrisa.example",
+     "nombre": "José Ortiz",
+     "cargo": "Recepcionista",
+     "admin": false,
+     "roles": []
+    },
+    {
+     "upn": "mateo.gil@clinicadentalbrisa.example",
+     "nombre": "Mateo Gil",
+     "cargo": "Asistente dental",
+     "admin": false,
+     "roles": []
+    },
+    {
+     "upn": "it.externo@clinicadentalbrisa.example",
+     "nombre": "Soporte TI (externo)",
+     "cargo": "Proveedor de informática",
+     "admin": true,
+     "roles": [
+      "Global Administrator"
+     ]
+    }
+   ]
+  },
+  "id": "Q02",
+  "tema": "mfa",
+  "pregunta": {
+   "es": "¿Todos los usuarios tienen un segundo factor registrado?",
+   "en": "Do all users have a second factor registered?"
+  },
+  "tipo": "auto",
+  "clave": "mfa_registro",
+  "arreglo": {
+   "es": "Registrar Microsoft Authenticator a cada usuario de la lista (15 minutos por persona, en persona).",
+   "en": "Register Microsoft Authenticator for each listed user (15 minutes each, in person)."
+  }
+ },
+ {
+  "estado": "no_cumple",
+  "detalle": {
+   "es": "Administrador sin MFA registrado: it.externo (Global Administrator). La política de MFA para administradores le pedirá registrarlo, y quien tenga su contraseña podría hacerlo antes.",
+   "en": "Admin without MFA registered: it.externo (Global Administrator). The admin MFA policy will ask them to register, and whoever has the password could do it first."
+  },
+  "evidencia": {
+   "archivo": "graph/roleAssignments.json + userRegistrationDetails.json",
+   "filas": [
+    {
+     "upn": "it.externo@clinicadentalbrisa.example",
+     "nombre": "Soporte TI (externo)",
+     "cargo": "Proveedor de informática",
+     "admin": true,
+     "roles": [
+      "Global Administrator"
+     ]
+    }
+   ]
+  },
+  "id": "Q03",
+  "tema": "mfa",
+  "pregunta": {
+   "es": "¿Se exige MFA a todas las cuentas con privilegios de administración?",
+   "en": "Is MFA required for every account with administrative privileges?"
+  },
+  "tipo": "auto",
+  "clave": "mfa_admins",
+  "arreglo": {
+   "es": "Registrar MFA resistente al phishing (llave FIDO2 o passkey) en cada cuenta de administrador hoy mismo.",
+   "en": "Register phishing-resistant MFA (FIDO2 key or passkey) on every admin account today."
+  }
+ },
+ {
+  "estado": "no_cumple",
+  "detalle": {
+   "es": "El software dental se administra por escritorio remoto (RDP) directo, sin VPN ni MFA.",
+   "en": "The practice software is managed over direct RDP, with no VPN or MFA."
+  },
+  "evidencia": {
+   "adjunto": null,
+   "declara": "Ana Pérez, gerente (demo)"
+  },
+  "id": "Q04",
+  "tema": "mfa",
+  "pregunta": {
+   "es": "¿Se exige MFA para todo acceso remoto a la red (VPN, escritorio remoto, herramientas de soporte)?",
+   "en": "Is MFA required for all remote network access (VPN, remote desktop, support tools)?"
+  },
+  "tipo": "manual",
+  "clave": "mfa_acceso_remoto",
+  "arreglo": {
+   "es": "VPN o puerta de enlace con MFA para todo acceso remoto; nada de RDP directo.",
+   "en": "VPN or gateway with MFA for all remote access; no direct RDP."
+  }
+ },
+ {
+  "estado": "no_cumple",
+  "detalle": {
+   "es": "La política que bloquea la autenticación heredada existe pero está desactivada.",
+   "en": "The policy blocking legacy authentication exists but is off."
+  },
+  "evidencia": "graph/conditionalAccessPolicies.json",
+  "id": "Q05",
+  "tema": "mfa",
+  "pregunta": {
+   "es": "¿Está bloqueada la autenticación heredada (POP, IMAP, SMTP básico) que se salta el MFA?",
+   "en": "Is legacy authentication (POP, IMAP, basic SMTP) that bypasses MFA blocked?"
+  },
+  "tipo": "auto",
+  "clave": "auth_heredada",
+  "arreglo": {
+   "es": "Activar la política de acceso condicional que bloquea la autenticación heredada.",
+   "en": "Turn on the conditional access policy that blocks legacy authentication."
+  }
+ },
+ {
+  "estado": "parcial",
+  "detalle": {
+   "es": "2 administradores globales: admin.brisa, it.externo; sin MFA: it.externo.",
+   "en": "2 global admins: admin.brisa, it.externo; without MFA: it.externo."
+  },
+  "evidencia": {
+   "archivo": "graph/roleAssignments.json",
+   "filas": [
+    "admin.brisa@clinicadentalbrisa.example",
+    "it.externo@clinicadentalbrisa.example"
+   ]
+  },
+  "id": "Q06",
+  "tema": "cuentas",
+  "pregunta": {
+   "es": "¿Cuántas cuentas tienen privilegios de administrador global y están separadas de las cuentas de uso diario?",
+   "en": "How many accounts hold global admin rights, and are they separate from daily-use accounts?"
+  },
+  "tipo": "auto",
+  "clave": "admins",
+  "arreglo": {
+   "es": "Dejar 2 administradores globales con cuentas solo de administración; el proveedor, con un rol menor y MFA.",
+   "en": "Keep 2 global admins on admin-only accounts; give the vendor a lesser role with MFA."
+  }
+ },
+ {
+  "estado": "parcial",
+  "detalle": {
+   "es": "Hay lista de baja, pero la cuenta de una recepcionista que salió en 2025 seguía con licencia hasta el mes pasado.",
+   "en": "There is a leaver checklist, but a receptionist who left in 2025 kept a license until last month."
+  },
+  "evidencia": {
+   "adjunto": "lista-bajas.pdf",
+   "declara": "Ana Pérez, gerente (demo)"
+  },
+  "id": "Q07",
+  "tema": "cuentas",
+  "pregunta": {
+   "es": "¿Se desactivan las cuentas de quienes dejan la empresa el mismo día?",
+   "en": "Are leavers' accounts disabled on their last day?"
+  },
+  "tipo": "manual",
+  "clave": "bajas",
+  "arreglo": {
+   "es": "Desactivar la cuenta y quitar la licencia el último día; revisar la lista cada mes.",
+   "en": "Disable the account and remove the license on the last day; review monthly."
+  }
+ },
+ {
+  "estado": "no_cumple",
+  "detalle": {
+   "es": "Las contraseñas compartidas están en una hoja de cálculo.",
+   "en": "Shared passwords live in a spreadsheet."
+  },
+  "evidencia": {
+   "adjunto": null,
+   "declara": "Ana Pérez, gerente (demo)"
+  },
+  "id": "Q08",
+  "tema": "cuentas",
+  "pregunta": {
+   "es": "¿Usa el personal un gestor de contraseñas aprobado?",
+   "en": "Do staff use an approved password manager?"
+  },
+  "tipo": "manual",
+  "clave": "gestor_contrasenas",
+  "arreglo": {
+   "es": "Gestor de contraseñas de empresa (Bitwarden, 1Password) con bóvedas compartidas.",
+   "en": "Business password manager (Bitwarden, 1Password) with shared vaults."
+  }
+ },
+ {
+  "estado": "no_cumple",
+  "detalle": {
+   "es": "2 reglas reenvían a buzones externos: facturacion → cobros.brisa@outlook.example; recepcion → recepcion.brisa@gmail.example.",
+   "en": "2 rules forward to external mailboxes: facturacion → cobros.brisa@outlook.example; recepcion → recepcion.brisa@gmail.example."
+  },
+  "evidencia": {
+   "archivo": "graph/users/{id}/mailFolders/inbox/messageRules",
+   "filas": [
+    {
+     "buzon": "facturacion@clinicadentalbrisa.example",
+     "regla": "Pagos de seguros",
+     "accion": "redirectTo",
+     "destino": "cobros.brisa@outlook.example"
+    },
+    {
+     "buzon": "recepcion@clinicadentalbrisa.example",
+     "regla": "Copia al móvil",
+     "accion": "forwardTo",
+     "destino": "recepcion.brisa@gmail.example"
+    }
+   ]
+  },
+  "id": "Q09",
+  "tema": "correo",
+  "pregunta": {
+   "es": "¿Hay reglas que reenvían correo a buzones externos?",
+   "en": "Are there rules forwarding email to external mailboxes?"
+  },
+  "tipo": "auto",
+  "clave": "reenvio_reglas",
+  "arreglo": {
+   "es": "Borrar las reglas de reenvío a buzones personales y avisar a cada persona del motivo.",
+   "en": "Delete the rules forwarding to personal mailboxes and tell each person why."
+  }
+ },
+ {
+  "estado": "no_cumple",
+  "detalle": {
+   "es": "La política de correo saliente permite reenviar fuera (AutoForwardingMode = On).",
+   "en": "The outbound policy allows forwarding out (AutoForwardingMode = On)."
+  },
+  "evidencia": "exchange/HostedOutboundSpamFilterPolicy.json",
+  "id": "Q10",
+  "tema": "correo",
+  "pregunta": {
+   "es": "¿Está bloqueado el reenvío automático de correo fuera de la organización?",
+   "en": "Is automatic forwarding of email outside the organization blocked?"
+  },
+  "tipo": "auto",
+  "clave": "reenvio_org",
+  "arreglo": {
+   "es": "Poner AutoForwardingMode en Off en la política de correo saliente.",
+   "en": "Set AutoForwardingMode to Off in the outbound spam policy."
+  }
+ },
+ {
+  "estado": "parcial",
+  "detalle": {
+   "es": "SPF ok, DKIM brecha, DMARC p=none.",
+   "en": "SPF ok, DKIM brecha, DMARC p=none."
+  },
+  "evidencia": "externo.json (DNS)",
+  "id": "Q11",
+  "tema": "correo",
+  "pregunta": {
+   "es": "¿Tiene el dominio SPF, DKIM y DMARC con política de cuarentena o rechazo?",
+   "en": "Does the domain have SPF, DKIM and DMARC with a quarantine or reject policy?"
+  },
+  "tipo": "auto",
+  "clave": "dmarc",
+  "arreglo": {
+   "es": "Activar la firma DKIM y subir DMARC a p=quarantine tras revisar los informes (ver el laboratorio DMARC, PP02).",
+   "en": "Turn on DKIM signing and move DMARC to p=quarantine after reviewing reports (see the DMARC lab, PP02)."
+  }
+ },
+ {
+  "estado": "cumple",
+  "detalle": {
+   "es": "Microsoft Defender para Office 365 Plan 1 incluido en Business Premium.",
+   "en": "Microsoft Defender for Office 365 Plan 1 included in Business Premium."
+  },
+  "evidencia": {
+   "adjunto": "licencias-m365.png",
+   "declara": "Ana Pérez, gerente (demo)"
+  },
+  "id": "Q12",
+  "tema": "correo",
+  "pregunta": {
+   "es": "¿Se filtra el correo entrante contra phishing, adjuntos y enlaces maliciosos?",
+   "en": "Is inbound email filtered for phishing, malicious attachments and links?"
+  },
+  "tipo": "manual",
+  "clave": "filtro_correo",
+  "arreglo": null
+ },
+ {
+  "estado": "cumple",
+  "detalle": {
+   "es": "Auditoría unificada activada.",
+   "en": "Unified audit logging is on."
+  },
+  "evidencia": "exchange/AdminAuditLogConfig.json",
+  "id": "Q13",
+  "tema": "correo",
+  "pregunta": {
+   "es": "¿Está activado el registro de auditoría del correo y de la cuenta de Microsoft 365 o Google?",
+   "en": "Is mailbox and tenant audit logging enabled?"
+  },
+  "tipo": "auto",
+  "clave": "auditoria",
+  "arreglo": null
+ },
+ {
+  "estado": "parcial",
+  "detalle": {
+   "es": "Defender para Empresas en 15 de 18 equipos; faltan el PC de rayos X y dos portátiles.",
+   "en": "Defender for Business on 15 of 18 devices; the X-ray PC and two laptops are missing."
+  },
+  "evidencia": {
+   "adjunto": "defender-dispositivos.csv",
+   "declara": "Ana Pérez, gerente (demo)"
+  },
+  "id": "Q14",
+  "tema": "equipos",
+  "pregunta": {
+   "es": "¿Tienen todos los equipos y servidores un EDR (detección y respuesta) gestionado?",
+   "en": "Do all endpoints and servers run a managed EDR (endpoint detection and response)?"
+  },
+  "tipo": "manual",
+  "clave": "edr",
+  "arreglo": {
+   "es": "Instalar el EDR en los equipos que faltan, también el del rayos X.",
+   "en": "Install EDR on the missing devices, including the X-ray PC."
+  }
+ },
+ {
+  "estado": "parcial",
+  "detalle": {
+   "es": "Windows Update automático en los puestos; el servidor se parchea a mano cada mes.",
+   "en": "Automatic Windows Update on workstations; the server is patched by hand monthly."
+  },
+  "evidencia": {
+   "adjunto": null,
+   "declara": "Ana Pérez, gerente (demo)"
+  },
+  "id": "Q15",
+  "tema": "equipos",
+  "pregunta": {
+   "es": "¿Se aplican los parches críticos en 14 días o menos?",
+   "en": "Are critical patches applied within 14 days?"
+  },
+  "tipo": "manual",
+  "clave": "parcheo",
+  "arreglo": {
+   "es": "Parches automáticos también en el servidor, con ventana semanal.",
+   "en": "Automatic patching for the server too, with a weekly window."
+  }
+ },
+ {
+  "estado": "no_cumple",
+  "detalle": {
+   "es": "El PC del rayos X sigue con Windows 10 sin ESU (fin de soporte: 14 de octubre de 2025).",
+   "en": "The X-ray PC still runs Windows 10 without ESU (end of support: October 14, 2025)."
+  },
+  "evidencia": {
+   "adjunto": null,
+   "declara": "Ana Pérez, gerente (demo)"
+  },
+  "id": "Q16",
+  "tema": "equipos",
+  "pregunta": {
+   "es": "¿Hay sistemas sin soporte del fabricante (fin de vida)?",
+   "en": "Are there systems past end of vendor support?"
+  },
+  "tipo": "manual",
+  "clave": "sin_soporte",
+  "arreglo": {
+   "es": "Comprar ESU o aislar el equipo en su propia red sin Internet.",
+   "en": "Buy ESU or isolate the device on its own network with no internet."
+  }
+ },
+ {
+  "estado": "parcial",
+  "detalle": {
+   "es": "BitLocker en 10 de 12 portátiles.",
+   "en": "BitLocker on 10 of 12 laptops."
+  },
+  "evidencia": {
+   "adjunto": "bitlocker.csv",
+   "declara": "Ana Pérez, gerente (demo)"
+  },
+  "id": "Q17",
+  "tema": "equipos",
+  "pregunta": {
+   "es": "¿Están cifrados los discos de los portátiles?",
+   "en": "Are laptop disks encrypted?"
+  },
+  "tipo": "manual",
+  "clave": "cifrado",
+  "arreglo": {
+   "es": "BitLocker en todos los portátiles, con la clave guardada en Entra ID.",
+   "en": "BitLocker on every laptop, recovery key escrowed in Entra ID."
+  }
+ },
+ {
+  "estado": "parcial",
+  "detalle": {
+   "es": "Inventario en hoja de cálculo, actualizado en marzo.",
+   "en": "Spreadsheet inventory, last updated in March."
+  },
+  "evidencia": {
+   "adjunto": "inventario.xlsx",
+   "declara": "Ana Pérez, gerente (demo)"
+  },
+  "id": "Q18",
+  "tema": "equipos",
+  "pregunta": {
+   "es": "¿Existe un inventario actualizado de equipos y software?",
+   "en": "Is there an up-to-date inventory of devices and software?"
+  },
+  "tipo": "manual",
+  "clave": "inventario",
+  "arreglo": {
+   "es": "Inventario automático desde Intune/Defender.",
+   "en": "Automatic inventory from Intune/Defender."
+  }
+ },
+ {
+  "estado": "no_cumple",
+  "detalle": {
+   "es": "Abierto a Internet según datos públicos: 3389: RDP (escritorio remoto).",
+   "en": "Open to the internet per public data: 3389: RDP (escritorio remoto)."
+  },
+  "evidencia": {
+   "archivo": "externo.json (InternetDB)",
+   "filas": {
+    "ip": "203.0.113.47",
+    "ports": [
+     443,
+     3389
+    ],
+    "vulns": [],
+    "hostnames": [
+     "remoto.clinicadentalbrisa.example"
+    ],
+    "nota": "RDP del software dental"
+   }
+  },
+  "id": "Q19",
+  "tema": "red",
+  "pregunta": {
+   "es": "¿Hay escritorio remoto (RDP) u otros servicios de administración abiertos a Internet?",
+   "en": "Is remote desktop (RDP) or another admin service open to the internet?"
+  },
+  "tipo": "auto",
+  "clave": "rdp_expuesto",
+  "arreglo": {
+   "es": "Cerrar el puerto 3389 a Internet y dar acceso remoto por VPN o puerta de enlace con MFA.",
+   "en": "Close port 3389 to the internet and provide remote access via VPN or a gateway with MFA."
+  }
+ },
+ {
+  "estado": "parcial",
+  "detalle": {
+   "es": "TLSv1.3, pero el certificado caduca en 17 días.",
+   "en": "TLSv1.3, but the certificate expires in 17 days."
+  },
+  "evidencia": "externo.json (TLS)",
+  "id": "Q20",
+  "tema": "red",
+  "pregunta": {
+   "es": "¿Usan los servicios públicos TLS actual con certificados vigentes?",
+   "en": "Do public services use current TLS with valid certificates?"
+  },
+  "tipo": "auto",
+  "clave": "tls",
+  "arreglo": {
+   "es": "Renovar el certificado o activar la renovación automática.",
+   "en": "Renew the certificate or enable auto-renewal."
+  }
+ },
+ {
+  "estado": "no_cumple",
+  "detalle": {
+   "es": "El proveedor del software dental entra por RDP y el de informática por TeamViewer desatendido, ambos sin MFA.",
+   "en": "The practice-software vendor uses RDP and the IT provider unattended TeamViewer, both without MFA."
+  },
+  "evidencia": {
+   "adjunto": null,
+   "declara": "Ana Pérez, gerente (demo)"
+  },
+  "id": "Q21",
+  "tema": "red",
+  "pregunta": {
+   "es": "¿Cómo acceden los proveedores (software dental, informática) a sus sistemas, y con MFA?",
+   "en": "How do vendors (practice software, IT) access your systems, and with MFA?"
+  },
+  "tipo": "manual",
+  "clave": "acceso_proveedores",
+  "arreglo": {
+   "es": "Acceso de proveedores solo por una herramienta con MFA y sesiones grabadas.",
+   "en": "Vendor access only through a tool with MFA and recorded sessions."
+  }
+ },
+ {
+  "estado": "cumple",
+  "detalle": {
+   "es": "Copia diaria de la base de datos del software dental al NAS (Veeam).",
+   "en": "Daily backup of the practice database to the NAS (Veeam)."
+  },
+  "evidencia": {
+   "adjunto": "veeam-trabajos.png",
+   "declara": "Ana Pérez, gerente (demo)"
+  },
+  "id": "Q22",
+  "tema": "copias",
+  "pregunta": {
+   "es": "¿Se hacen copias de seguridad de los datos críticos al menos una vez al día?",
+   "en": "Are critical data backed up at least daily?"
+  },
+  "tipo": "manual",
+  "clave": "copias_frecuencia",
+  "arreglo": null
+ },
+ {
+  "estado": "no_cumple",
+  "detalle": {
+   "es": "El NAS está en la misma red y dominio; no hay copia desconectada ni inmutable.",
+   "en": "The NAS sits on the same network and domain; no offline or immutable copy."
+  },
+  "evidencia": {
+   "adjunto": null,
+   "declara": "Ana Pérez, gerente (demo)"
+  },
+  "id": "Q23",
+  "tema": "copias",
+  "pregunta": {
+   "es": "¿Hay una copia desconectada de la red o inmutable?",
+   "en": "Is there an offline or immutable backup copy?"
+  },
+  "tipo": "manual",
+  "clave": "copias_offline",
+  "arreglo": {
+   "es": "Una copia fuera de la red: almacenamiento inmutable en la nube o disco rotado fuera de la clínica.",
+   "en": "One copy off the network: immutable cloud storage or a rotated off-site disk."
+  }
+ },
+ {
+  "estado": "no_cumple",
+  "detalle": {
+   "es": "No hay copia del correo ni de OneDrive fuera de Microsoft.",
+   "en": "No backup of mail or OneDrive outside Microsoft."
+  },
+  "evidencia": {
+   "adjunto": null,
+   "declara": "Ana Pérez, gerente (demo)"
+  },
+  "id": "Q24",
+  "tema": "copias",
+  "pregunta": {
+   "es": "¿Se hacen copias del correo y los archivos de Microsoft 365 / Google Workspace?",
+   "en": "Are Microsoft 365 / Google Workspace mail and files backed up?"
+  },
+  "tipo": "manual",
+  "clave": "copias_cloud",
+  "arreglo": {
+   "es": "Copia del correo y de OneDrive con un servicio de copia de Microsoft 365.",
+   "en": "Back up mail and OneDrive with a Microsoft 365 backup service."
+  }
+ },
+ {
+  "estado": "cumple",
+  "detalle": {
+   "es": "Prueba del 2026-11-20: Base de datos del software dental (citas, fichas, facturación) desde la copia del NAS de la noche anterior; 47 minutos; verificada por Ana Pérez, gerente (demo).",
+   "en": "Test on 2026-11-20: Practice-software database (appointments, charts, billing) from the previous night's NAS backup; 47 minutes; verified by Ana Pérez, gerente (demo)."
+  },
+  "evidencia": {
+   "archivo": "restauraciones.json",
+   "filas": [
+    {
+     "fecha": "2026-11-20",
+     "que": "Base de datos del software dental (citas, fichas, facturación) desde la copia del NAS de la noche anterior",
+     "que_en": "Practice-software database (appointments, charts, billing) from the previous night's NAS backup",
+     "donde": "Máquina virtual de prueba, aislada de la red de la clínica",
+     "inicio": "2026-11-20T19:05:00",
+     "fin": "2026-11-20T19:52:00",
+     "verificado_por": "Ana Pérez, gerente (demo)",
+     "comprobacion": "Se abrieron 5 fichas de pacientes y la agenda del 19/11; coinciden con producción.",
+     "comprobacion_en": "Five patient charts and the 11/19 schedule were opened; they match production.",
+     "resultado": "ok",
+     "adjunto": null,
+     "nota": "DEMO: registro inventado para mostrar el formato."
+    }
+   ]
+  },
+  "id": "Q25",
+  "tema": "copias",
+  "pregunta": {
+   "es": "¿Se ha probado una restauración completa en los últimos 12 meses? ¿Cuánto tardó?",
+   "en": "Has a full restore been tested in the last 12 months? How long did it take?"
+  },
+  "tipo": "auto",
+  "clave": "restauracion",
+  "arreglo": null
+ },
+ {
+  "estado": "no_cumple",
+  "detalle": {
+   "es": "No hubo formación en los últimos 12 meses.",
+   "en": "No training in the last 12 months."
+  },
+  "evidencia": {
+   "adjunto": null,
+   "declara": "Ana Pérez, gerente (demo)"
+  },
+  "id": "Q26",
+  "tema": "personas",
+  "pregunta": {
+   "es": "¿Recibe el personal formación en seguridad al menos una vez al año?",
+   "en": "Does staff receive security training at least yearly?"
+  },
+  "tipo": "manual",
+  "clave": "formacion",
+  "arreglo": {
+   "es": "Formación anual de 45 minutos en español e inglés, con constancia de asistencia.",
+   "en": "Yearly 45-minute training in Spanish and English, with attendance records."
+  }
+ },
+ {
+  "estado": "no_cumple",
+  "detalle": {
+   "es": "Nunca.",
+   "en": "Never."
+  },
+  "evidencia": {
+   "adjunto": null,
+   "declara": "Ana Pérez, gerente (demo)"
+  },
+  "id": "Q27",
+  "tema": "personas",
+  "pregunta": {
+   "es": "¿Se hacen simulaciones de phishing?",
+   "en": "Are phishing simulations run?"
+  },
+  "tipo": "manual",
+  "clave": "simulacion_phishing",
+  "arreglo": {
+   "es": "Simulación trimestral con el simulador de Defender incluido en la licencia.",
+   "en": "Quarterly simulation with the Defender simulator included in the license."
+  }
+ },
+ {
+  "estado": "no_cumple",
+  "detalle": {
+   "es": "No hay plan escrito. Se entrega la plantilla de este paquete para completarla.",
+   "en": "No written plan. This pack's template is provided to complete."
+  },
+  "evidencia": {
+   "adjunto": "plantillas/PLAN-RESPUESTA-INCIDENTES.md",
+   "declara": "Ana Pérez, gerente (demo)"
+  },
+  "id": "Q28",
+  "tema": "incidentes",
+  "pregunta": {
+   "es": "¿Existe un plan de respuesta a incidentes escrito y probado?",
+   "en": "Is there a written, tested incident response plan?"
+  },
+  "tipo": "manual",
+  "clave": "plan_incidentes",
+  "arreglo": {
+   "es": "Completar la plantilla del plan (plantillas/) y hacer un simulacro de mesa de una hora.",
+   "en": "Complete the plan template (plantillas/) and run a one-hour tabletop."
+  }
+ },
+ {
+  "estado": "no_cumple",
+  "detalle": {
+   "es": "Los cambios de cuenta de proveedores se aceptan por correo.",
+   "en": "Vendor bank changes are accepted by email."
+  },
+  "evidencia": {
+   "adjunto": null,
+   "declara": "Ana Pérez, gerente (demo)"
+  },
+  "id": "Q29",
+  "tema": "incidentes",
+  "pregunta": {
+   "es": "¿Se confirman por teléfono, con un número conocido, los cambios de cuenta bancaria y los pagos nuevos?",
+   "en": "Are bank-detail changes and new payments confirmed by phone on a known number?"
+  },
+  "tipo": "manual",
+  "clave": "verificacion_pagos",
+  "arreglo": {
+   "es": "Regla escrita: todo cambio de cuenta se confirma llamando a un número ya conocido.",
+   "en": "Written rule: every bank change is confirmed by calling a known number."
+  }
+ },
+ {
+  "estado": "parcial",
+  "detalle": {
+   "es": "Se conoce el teléfono de la aseguradora; no el del abogado ni el del proveedor de respuesta.",
+   "en": "The insurer's number is known; counsel and the response firm are not."
+  },
+  "evidencia": {
+   "adjunto": null,
+   "declara": "Ana Pérez, gerente (demo)"
+  },
+  "id": "Q30",
+  "tema": "incidentes",
+  "pregunta": {
+   "es": "¿Saben a quién llamar (aseguradora, abogado, informática) si hay un incidente?",
+   "en": "Do you know whom to call (insurer, counsel, IT) during an incident?"
+  },
+  "tipo": "manual",
+  "clave": "contactos_incidente",
+  "arreglo": {
+   "es": "Lista de contactos de incidente impresa y en el plan.",
+   "en": "Printed incident contact list, also in the plan."
+  }
+ },
+ {
+  "estado": "cumple",
+  "detalle": {
+   "es": "Unos 6.200 pacientes en el software dental (servidor local) y radiografías en el NAS.",
+   "en": "About 6,200 patients in the practice software (local server) and X-rays on the NAS."
+  },
+  "evidencia": {
+   "adjunto": null,
+   "declara": "Ana Pérez, gerente (demo)"
+  },
+  "id": "Q31",
+  "tema": "datos",
+  "pregunta": {
+   "es": "¿Cuántos registros de datos personales o de salud guardan, y dónde?",
+   "en": "How many personal or health records do you hold, and where?"
+  },
+  "tipo": "manual",
+  "clave": "datos_sensibles",
+  "arreglo": null
+ },
+ {
+  "estado": "parcial",
+  "detalle": {
+   "es": "Contrato con el proveedor del software dental; sin cláusulas de seguridad con el de informática.",
+   "en": "Contract with the practice-software vendor; no security clauses with the IT provider."
+  },
+  "evidencia": {
+   "adjunto": null,
+   "declara": "Ana Pérez, gerente (demo)"
+  },
+  "id": "Q32",
+  "tema": "datos",
+  "pregunta": {
+   "es": "¿Qué proveedores críticos guardan datos suyos, y tienen contrato con cláusulas de seguridad?",
+   "en": "Which critical vendors hold your data, and do contracts include security clauses?"
+  },
+  "tipo": "manual",
+  "clave": "proveedores_criticos",
+  "arreglo": {
+   "es": "Añadir cláusulas de seguridad y aviso de incidentes a los contratos.",
+   "en": "Add security and breach-notice clauses to contracts."
+  }
+ }
+]

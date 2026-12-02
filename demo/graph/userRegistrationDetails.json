@@ -1,0 +1,405 @@
+{
+ "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#reports/authenticationMethods/userRegistrationDetails",
+ "value": [
+  {
+   "id": "72ea235a-6d8d-527e-84db-d51f31a49e66",
+   "userPrincipalName": "ana.perez@clinicadentalbrisa.example",
+   "userDisplayName": "Ana Pérez",
+   "userType": "member",
+   "isAdmin": true,
+   "isSsprRegistered": true,
+   "isSsprEnabled": true,
+   "isSsprCapable": true,
+   "isMfaRegistered": true,
+   "isMfaCapable": true,
+   "isPasswordlessCapable": false,
+   "methodsRegistered": [
+    "microsoftAuthenticatorPush",
+    "softwareOneTimePasscode"
+   ],
+   "isSystemPreferredAuthenticationMethodEnabled": true,
+   "systemPreferredAuthenticationMethods": [
+    "microsoftAuthenticatorPush"
+   ],
+   "userPreferredMethodForSecondaryAuthentication": "push",
+   "lastUpdatedDateTime": "2026-11-28T06:12:44Z"
+  },
+  {
+   "id": "09fb48ff-bd7e-506c-a244-860b70927665",
+   "userPrincipalName": "dr.luis.vega@clinicadentalbrisa.example",
+   "userDisplayName": "Dr. Luis Vega",
+   "userType": "member",
+   "isAdmin": false,
+   "isSsprRegistered": true,
+   "isSsprEnabled": true,
+   "isSsprCapable": true,
+   "isMfaRegistered": true,
+   "isMfaCapable": true,
+   "isPasswordlessCapable": false,
+   "methodsRegistered": [
+    "microsoftAuthenticatorPush"
+   ],
+   "isSystemPreferredAuthenticationMethodEnabled": true,
+   "systemPreferredAuthenticationMethods": [
+    "microsoftAuthenticatorPush"
+   ],
+   "userPreferredMethodForSecondaryAuthentication": "push",
+   "lastUpdatedDateTime": "2026-11-28T06:12:44Z"
+  },
+  {
+   "id": "21e16828-758b-5cc0-bf8b-116cfcc15a7b",
+   "userPrincipalName": "dra.marta.rios@clinicadentalbrisa.example",
+   "userDisplayName": "Dra. Marta Ríos",
+   "userType": "member",
+   "isAdmin": false,
+   "isSsprRegistered": true,
+   "isSsprEnabled": true,
+   "isSsprCapable": true,
+   "isMfaRegistered": true,
+   "isMfaCapable": true,
+   "isPasswordlessCapable": false,
+   "methodsRegistered": [
+    "microsoftAuthenticatorPush"
+   ],
+   "isSystemPreferredAuthenticationMethodEnabled": true,
+   "systemPreferredAuthenticationMethods": [
+    "microsoftAuthenticatorPush"
+   ],
+   "userPreferredMethodForSecondaryAuthentication": "push",
+   "lastUpdatedDateTime": "2026-11-28T06:12:44Z"
+  },
+  {
+   "id": "398880de-554c-5a7b-a2c2-ab72f33330d0",
+   "userPrincipalName": "dr.pablo.soto@clinicadentalbrisa.example",
+   "userDisplayName": "Dr. Pablo Soto",
+   "userType": "member",
+   "isAdmin": false,
+   "isSsprRegistered": true,
+   "isSsprEnabled": true,
+   "isSsprCapable": true,
+   "isMfaRegistered": true,
+   "isMfaCapable": true,
+   "isPasswordlessCapable": false,
+   "methodsRegistered": [
+    "mobilePhone"
+   ],
+   "isSystemPreferredAuthenticationMethodEnabled": true,
+   "systemPreferredAuthenticationMethods": [
+    "mobilePhone"
+   ],
+   "userPreferredMethodForSecondaryAuthentication": "sms",
+   "lastUpdatedDateTime": "2026-11-28T06:12:44Z"
+  },
+  {
+   "id": "f1a11274-8c84-53d7-8374-a3850dc501a3",
+   "userPrincipalName": "recepcion@clinicadentalbrisa.example",
+   "userDisplayName": "Recepción",
+   "userType": "member",
+   "isAdmin": false,
+   "isSsprRegistered": false,
+   "isSsprEnabled": true,
+   "isSsprCapable": false,
+   "isMfaRegistered": false,
+   "isMfaCapable": false,
+   "isPasswordlessCapable": false,
+   "methodsRegistered": [],
+   "isSystemPreferredAuthenticationMethodEnabled": true,
+   "systemPreferredAuthenticationMethods": [],
+   "userPreferredMethodForSecondaryAuthentication": "none",
+   "lastUpdatedDateTime": "2026-11-28T06:12:44Z"
+  },
+  {
+   "id": "866a1959-36ce-5a5c-8836-bec94d7387f0",
+   "userPrincipalName": "carla.mendez@clinicadentalbrisa.example",
+   "userDisplayName": "Carla Méndez",
+   "userType": "member",
+   "isAdmin": false,
+   "isSsprRegistered": true,
+   "isSsprEnabled": true,
+   "isSsprCapable": true,
+   "isMfaRegistered": true,
+   "isMfaCapable": true,
+   "isPasswordlessCapable": false,
+   "methodsRegistered": [
+    "microsoftAuthenticatorPush"
+   ],
+   "isSystemPreferredAuthenticationMethodEnabled": true,
+   "systemPreferredAuthenticationMethods": [
+    "microsoftAuthenticatorPush"
+   ],
+   "userPreferredMethodForSecondaryAuthentication": "push",
+   "lastUpdatedDateTime": "2026-11-28T06:12:44Z"
+  },
+  {
+   "id": "6463b437-80e9-5945-9244-a3de79e04cbb",
+   "userPrincipalName": "jose.ortiz@clinicadentalbrisa.example",
+   "userDisplayName": "José Ortiz",
+   "userType": "member",
+   "isAdmin": false,
+   "isSsprRegistered": false,
+   "isSsprEnabled": true,
+   "isSsprCapable": false,
+   "isMfaRegistered": false,
+   "isMfaCapable": false,
+   "isPasswordlessCapable": false,
+   "methodsRegistered": [],
+   "isSystemPreferredAuthenticationMethodEnabled": true,
+   "systemPreferredAuthenticationMethods": [],
+   "userPreferredMethodForSecondaryAuthentication": "none",
+   "lastUpdatedDateTime": "2026-11-28T06:12:44Z"
+  },
+  {
+   "id": "c0f9cee2-ddbc-5209-af32-59778913cb5e",
+   "userPrincipalName": "facturacion@clinicadentalbrisa.example",
+   "userDisplayName": "Facturación",
+   "userType": "member",
+   "isAdmin": false,
+   "isSsprRegistered": true,
+   "isSsprEnabled": true,
+   "isSsprCapable": true,
+   "isMfaRegistered": true,
+   "isMfaCapable": true,
+   "isPasswordlessCapable": false,
+   "methodsRegistered": [
+    "mobilePhone"
+   ],
+   "isSystemPreferredAuthenticationMethodEnabled": true,
+   "systemPreferredAuthenticationMethods": [
+    "mobilePhone"
+   ],
+   "userPreferredMethodForSecondaryAuthentication": "sms",
+   "lastUpdatedDateTime": "2026-11-28T06:12:44Z"
+  },
+  {
+   "id": "935f82ea-6b3f-57c5-a414-bdf26ed6eb9e",
+   "userPrincipalName": "lucia.ramos@clinicadentalbrisa.example",
+   "userDisplayName": "Lucía Ramos",
+   "userType": "member",
+   "isAdmin": false,
+   "isSsprRegistered": true,
+   "isSsprEnabled": true,
+   "isSsprCapable": true,
+   "isMfaRegistered": true,
+   "isMfaCapable": true,
+   "isPasswordlessCapable": false,
+   "methodsRegistered": [
+    "microsoftAuthenticatorPush"
+   ],
+   "isSystemPreferredAuthenticationMethodEnabled": true,
+   "systemPreferredAuthenticationMethods": [
+    "microsoftAuthenticatorPush"
+   ],
+   "userPreferredMethodForSecondaryAuthentication": "push",
+   "lastUpdatedDateTime": "2026-11-28T06:12:44Z"
+  },
+  {
+   "id": "8ed6003c-1cdd-57cf-8e56-4fe8ee52693b",
+   "userPrincipalName": "diego.cruz@clinicadentalbrisa.example",
+   "userDisplayName": "Diego Cruz",
+   "userType": "member",
+   "isAdmin": false,
+   "isSsprRegistered": true,
+   "isSsprEnabled": true,
+   "isSsprCapable": true,
+   "isMfaRegistered": true,
+   "isMfaCapable": true,
+   "isPasswordlessCapable": false,
+   "methodsRegistered": [
+    "microsoftAuthenticatorPush"
+   ],
+   "isSystemPreferredAuthenticationMethodEnabled": true,
+   "systemPreferredAuthenticationMethods": [
+    "microsoftAuthenticatorPush"
+   ],
+   "userPreferredMethodForSecondaryAuthentication": "push",
+   "lastUpdatedDateTime": "2026-11-28T06:12:44Z"
+  },
+  {
+   "id": "4e172bfd-5b5a-5a17-8111-ac05c7bc7bf7",
+   "userPrincipalName": "sofia.leon@clinicadentalbrisa.example",
+   "userDisplayName": "Sofía León",
+   "userType": "member",
+   "isAdmin": false,
+   "isSsprRegistered": true,
+   "isSsprEnabled": true,
+   "isSsprCapable": true,
+   "isMfaRegistered": true,
+   "isMfaCapable": true,
+   "isPasswordlessCapable": false,
+   "methodsRegistered": [
+    "mobilePhone"
+   ],
+   "isSystemPreferredAuthenticationMethodEnabled": true,
+   "systemPreferredAuthenticationMethods": [
+    "mobilePhone"
+   ],
+   "userPreferredMethodForSecondaryAuthentication": "sms",
+   "lastUpdatedDateTime": "2026-11-28T06:12:44Z"
+  },
+  {
+   "id": "d0f1609c-2623-550a-90dc-6bf8113260fc",
+   "userPrincipalName": "mateo.gil@clinicadentalbrisa.example",
+   "userDisplayName": "Mateo Gil",
+   "userType": "member",
+   "isAdmin": false,
+   "isSsprRegistered": false,
+   "isSsprEnabled": true,
+   "isSsprCapable": false,
+   "isMfaRegistered": false,
+   "isMfaCapable": false,
+   "isPasswordlessCapable": false,
+   "methodsRegistered": [],
+   "isSystemPreferredAuthenticationMethodEnabled": true,
+   "systemPreferredAuthenticationMethods": [],
+   "userPreferredMethodForSecondaryAuthentication": "none",
+   "lastUpdatedDateTime": "2026-11-28T06:12:44Z"
+  },
+  {
+   "id": "168d1697-2aa1-5242-bd6c-fd380b9a0a4a",
+   "userPrincipalName": "valeria.paz@clinicadentalbrisa.example",
+   "userDisplayName": "Valeria Paz",
+   "userType": "member",
+   "isAdmin": false,
+   "isSsprRegistered": true,
+   "isSsprEnabled": true,
+   "isSsprCapable": true,
+   "isMfaRegistered": true,
+   "isMfaCapable": true,
+   "isPasswordlessCapable": false,
+   "methodsRegistered": [
+    "microsoftAuthenticatorPush"
+   ],
+   "isSystemPreferredAuthenticationMethodEnabled": true,
+   "systemPreferredAuthenticationMethods": [
+    "microsoftAuthenticatorPush"
+   ],
+   "userPreferredMethodForSecondaryAuthentication": "push",
+   "lastUpdatedDateTime": "2026-11-28T06:12:44Z"
+  },
+  {
+   "id": "487a0199-9b27-5691-a233-e64d41b61bd6",
+   "userPrincipalName": "andres.mora@clinicadentalbrisa.example",
+   "userDisplayName": "Andrés Mora",
+   "userType": "member",
+   "isAdmin": false,
+   "isSsprRegistered": true,
+   "isSsprEnabled": true,
+   "isSsprCapable": true,
+   "isMfaRegistered": true,
+   "isMfaCapable": true,
+   "isPasswordlessCapable": false,
+   "methodsRegistered": [
+    "softwareOneTimePasscode"
+   ],
+   "isSystemPreferredAuthenticationMethodEnabled": true,
+   "systemPreferredAuthenticationMethods": [
+    "softwareOneTimePasscode"
+   ],
+   "userPreferredMethodForSecondaryAuthentication": "sms",
+   "lastUpdatedDateTime": "2026-11-28T06:12:44Z"
+  },
+  {
+   "id": "f06660fb-b9b8-5ad0-abf7-c79563641347",
+   "userPrincipalName": "paula.navas@clinicadentalbrisa.example",
+   "userDisplayName": "Paula Navas",
+   "userType": "member",
+   "isAdmin": false,
+   "isSsprRegistered": true,
+   "isSsprEnabled": true,
+   "isSsprCapable": true,
+   "isMfaRegistered": true,
+   "isMfaCapable": true,
+   "isPasswordlessCapable": false,
+   "methodsRegistered": [
+    "microsoftAuthenticatorPush"
+   ],
+   "isSystemPreferredAuthenticationMethodEnabled": true,
+   "systemPreferredAuthenticationMethods": [
+    "microsoftAuthenticatorPush"
+   ],
+   "userPreferredMethodForSecondaryAuthentication": "push",
+   "lastUpdatedDateTime": "2026-11-28T06:12:44Z"
+  },
+  {
+   "id": "52ecda2b-622e-5440-8071-44896e6b06e7",
+   "userPrincipalName": "it.externo@clinicadentalbrisa.example",
+   "userDisplayName": "Soporte TI (externo)",
+   "userType": "member",
+   "isAdmin": true,
+   "isSsprRegistered": false,
+   "isSsprEnabled": true,
+   "isSsprCapable": false,
+   "isMfaRegistered": false,
+   "isMfaCapable": false,
+   "isPasswordlessCapable": false,
+   "methodsRegistered": [],
+   "isSystemPreferredAuthenticationMethodEnabled": true,
+   "systemPreferredAuthenticationMethods": [],
+   "userPreferredMethodForSecondaryAuthentication": "none",
+   "lastUpdatedDateTime": "2026-11-28T06:12:44Z"
+  },
+  {
+   "id": "aadb3f62-90c3-5357-a85a-68e484540993",
+   "userPrincipalName": "admin.brisa@clinicadentalbrisa.example",
+   "userDisplayName": "Admin Brisa",
+   "userType": "member",
+   "isAdmin": true,
+   "isSsprRegistered": true,
+   "isSsprEnabled": true,
+   "isSsprCapable": true,
+   "isMfaRegistered": true,
+   "isMfaCapable": true,
+   "isPasswordlessCapable": true,
+   "methodsRegistered": [
+    "fido2",
+    "microsoftAuthenticatorPush"
+   ],
+   "isSystemPreferredAuthenticationMethodEnabled": true,
+   "systemPreferredAuthenticationMethods": [
+    "fido2"
+   ],
+   "userPreferredMethodForSecondaryAuthentication": "push",
+   "lastUpdatedDateTime": "2026-11-28T06:12:44Z"
+  },
+  {
+   "id": "91011531-61ae-53e5-9ae7-588310ccc189",
+   "userPrincipalName": "contabilidad@clinicadentalbrisa.example",
+   "userDisplayName": "Contabilidad",
+   "userType": "member",
+   "isAdmin": false,
+   "isSsprRegistered": true,
+   "isSsprEnabled": true,
+   "isSsprCapable": true,
+   "isMfaRegistered": true,
+   "isMfaCapable": true,
+   "isPasswordlessCapable": false,
+   "methodsRegistered": [
+    "mobilePhone"
+   ],
+   "isSystemPreferredAuthenticationMethodEnabled": true,
+   "systemPreferredAuthenticationMethods": [
+    "mobilePhone"
+   ],
+   "userPreferredMethodForSecondaryAuthentication": "sms",
+   "lastUpdatedDateTime": "2026-11-28T06:12:44Z"
+  },
+  {
+   "id": "6e78e075-d55e-525c-942d-585231dd5b55",
+   "userPrincipalName": "rosa.bello@clinicadentalbrisa.example",
+   "userDisplayName": "Rosa Bello (baja)",
+   "userType": "member",
+   "isAdmin": false,
+   "isSsprRegistered": false,
+   "isSsprEnabled": true,
+   "isSsprCapable": false,
+   "isMfaRegistered": false,
+   "isMfaCapable": false,
+   "isPasswordlessCapable": false,
+   "methodsRegistered": [],
+   "isSystemPreferredAuthenticationMethodEnabled": true,
+   "systemPreferredAuthenticationMethods": [],
+   "userPreferredMethodForSecondaryAuthentication": "none",
+   "lastUpdatedDateTime": "2026-11-28T06:12:44Z"
+  }
+ ]
+}

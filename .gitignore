@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.vercel/
+site/.vercel/
+.env
+.env*
+.pytest_cache/
+verificacion/*.log
+verificacion/prueba/
+verificacion/_video/
+verificacion/paquete/*.html
+# exportaciones de clientes: nunca en git (NDA)
+clientes/

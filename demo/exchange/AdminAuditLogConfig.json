@@ -1,0 +1,7 @@
+{
+ "Name": "Admin Audit Log Settings",
+ "AdminAuditLogEnabled": true,
+ "UnifiedAuditLogIngestionEnabled": true,
+ "AdminAuditLogAgeLimit": "90.00:00:00",
+ "LogLevel": "None"
+}

@@ -1,0 +1,35 @@
+# Preguntas típicas de los cuestionarios de seguro cibernético para pymes (redacción propia, agrupadas por tema).
+# No es el cuestionario de ninguna aseguradora concreta: cada póliza tiene el suyo y se mapea a estas claves.
+# fuente: auto:<comprobación> (sale de las exportaciones o de los checks externos) | manual:<clave> (declaración + adjunto)
+- {id: Q01, tema: mfa, fuente: "auto:mfa_correo", es: "¿Se exige MFA para acceder al correo electrónico, también desde la web y el móvil?", en: "Is MFA required for email access, including web and mobile?"}
+- {id: Q02, tema: mfa, fuente: "auto:mfa_registro", es: "¿Todos los usuarios tienen un segundo factor registrado?", en: "Do all users have a second factor registered?"}
+- {id: Q03, tema: mfa, fuente: "auto:mfa_admins", es: "¿Se exige MFA a todas las cuentas con privilegios de administración?", en: "Is MFA required for every account with administrative privileges?"}
+- {id: Q04, tema: mfa, fuente: "manual:mfa_acceso_remoto", es: "¿Se exige MFA para todo acceso remoto a la red (VPN, escritorio remoto, herramientas de soporte)?", en: "Is MFA required for all remote network access (VPN, remote desktop, support tools)?"}
+- {id: Q05, tema: mfa, fuente: "auto:auth_heredada", es: "¿Está bloqueada la autenticación heredada (POP, IMAP, SMTP básico) que se salta el MFA?", en: "Is legacy authentication (POP, IMAP, basic SMTP) that bypasses MFA blocked?"}
+- {id: Q06, tema: cuentas, fuente: "auto:admins", es: "¿Cuántas cuentas tienen privilegios de administrador global y están separadas de las cuentas de uso diario?", en: "How many accounts hold global admin rights, and are they separate from daily-use accounts?"}
+- {id: Q07, tema: cuentas, fuente: "manual:bajas", es: "¿Se desactivan las cuentas de quienes dejan la empresa el mismo día?", en: "Are leavers' accounts disabled on their last day?"}
+- {id: Q08, tema: cuentas, fuente: "manual:gestor_contrasenas", es: "¿Usa el personal un gestor de contraseñas aprobado?", en: "Do staff use an approved password manager?"}
+- {id: Q09, tema: correo, fuente: "auto:reenvio_reglas", es: "¿Hay reglas que reenvían correo a buzones externos?", en: "Are there rules forwarding email to external mailboxes?"}
+- {id: Q10, tema: correo, fuente: "auto:reenvio_org", es: "¿Está bloqueado el reenvío automático de correo fuera de la organización?", en: "Is automatic forwarding of email outside the organization blocked?"}
+- {id: Q11, tema: correo, fuente: "auto:dmarc", es: "¿Tiene el dominio SPF, DKIM y DMARC con política de cuarentena o rechazo?", en: "Does the domain have SPF, DKIM and DMARC with a quarantine or reject policy?"}
+- {id: Q12, tema: correo, fuente: "manual:filtro_correo", es: "¿Se filtra el correo entrante contra phishing, adjuntos y enlaces maliciosos?", en: "Is inbound email filtered for phishing, malicious attachments and links?"}
+- {id: Q13, tema: correo, fuente: "auto:auditoria", es: "¿Está activado el registro de auditoría del correo y de la cuenta de Microsoft 365 o Google?", en: "Is mailbox and tenant audit logging enabled?"}
+- {id: Q14, tema: equipos, fuente: "manual:edr", es: "¿Tienen todos los equipos y servidores un EDR (detección y respuesta) gestionado?", en: "Do all endpoints and servers run a managed EDR (endpoint detection and response)?"}
+- {id: Q15, tema: equipos, fuente: "manual:parcheo", es: "¿Se aplican los parches críticos en 14 días o menos?", en: "Are critical patches applied within 14 days?"}
+- {id: Q16, tema: equipos, fuente: "manual:sin_soporte", es: "¿Hay sistemas sin soporte del fabricante (fin de vida)?", en: "Are there systems past end of vendor support?"}
+- {id: Q17, tema: equipos, fuente: "manual:cifrado", es: "¿Están cifrados los discos de los portátiles?", en: "Are laptop disks encrypted?"}
+- {id: Q18, tema: equipos, fuente: "manual:inventario", es: "¿Existe un inventario actualizado de equipos y software?", en: "Is there an up-to-date inventory of devices and software?"}
+- {id: Q19, tema: red, fuente: "auto:rdp_expuesto", es: "¿Hay escritorio remoto (RDP) u otros servicios de administración abiertos a Internet?", en: "Is remote desktop (RDP) or another admin service open to the internet?"}
+- {id: Q20, tema: red, fuente: "auto:tls", es: "¿Usan los servicios públicos TLS actual con certificados vigentes?", en: "Do public services use current TLS with valid certificates?"}
+- {id: Q21, tema: red, fuente: "manual:acceso_proveedores", es: "¿Cómo acceden los proveedores (software dental, informática) a sus sistemas, y con MFA?", en: "How do vendors (practice software, IT) access your systems, and with MFA?"}
+- {id: Q22, tema: copias, fuente: "manual:copias_frecuencia", es: "¿Se hacen copias de seguridad de los datos críticos al menos una vez al día?", en: "Are critical data backed up at least daily?"}
+- {id: Q23, tema: copias, fuente: "manual:copias_offline", es: "¿Hay una copia desconectada de la red o inmutable?", en: "Is there an offline or immutable backup copy?"}
+- {id: Q24, tema: copias, fuente: "manual:copias_cloud", es: "¿Se hacen copias del correo y los archivos de Microsoft 365 / Google Workspace?", en: "Are Microsoft 365 / Google Workspace mail and files backed up?"}
+- {id: Q25, tema: copias, fuente: "auto:restauracion", es: "¿Se ha probado una restauración completa en los últimos 12 meses? ¿Cuánto tardó?", en: "Has a full restore been tested in the last 12 months? How long did it take?"}
+- {id: Q26, tema: personas, fuente: "manual:formacion", es: "¿Recibe el personal formación en seguridad al menos una vez al año?", en: "Does staff receive security training at least yearly?"}
+- {id: Q27, tema: personas, fuente: "manual:simulacion_phishing", es: "¿Se hacen simulaciones de phishing?", en: "Are phishing simulations run?"}
+- {id: Q28, tema: incidentes, fuente: "manual:plan_incidentes", es: "¿Existe un plan de respuesta a incidentes escrito y probado?", en: "Is there a written, tested incident response plan?"}
+- {id: Q29, tema: incidentes, fuente: "manual:verificacion_pagos", es: "¿Se confirman por teléfono, con un número conocido, los cambios de cuenta bancaria y los pagos nuevos?", en: "Are bank-detail changes and new payments confirmed by phone on a known number?"}
+- {id: Q30, tema: incidentes, fuente: "manual:contactos_incidente", es: "¿Saben a quién llamar (aseguradora, abogado, informática) si hay un incidente?", en: "Do you know whom to call (insurer, counsel, IT) during an incident?"}
+- {id: Q31, tema: datos, fuente: "manual:datos_sensibles", es: "¿Cuántos registros de datos personales o de salud guardan, y dónde?", en: "How many personal or health records do you hold, and where?"}
+- {id: Q32, tema: datos, fuente: "manual:proveedores_criticos", es: "¿Qué proveedores críticos guardan datos suyos, y tienen contrato con cláusulas de seguridad?", en: "Which critical vendors hold your data, and do contracts include security clauses?"}

@@ -1,0 +1,40 @@
+{
+ "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('c0f9cee2-ddbc-5209-af32-59778913cb5e')/mailFolders('inbox')/messageRules",
+ "value": [
+  {
+   "id": "ef563c97-8ce1-5592-b12a-eb52=",
+   "displayName": "Pagos de seguros",
+   "sequence": 1,
+   "isEnabled": true,
+   "hasError": false,
+   "isReadOnly": false,
+   "conditions": {},
+   "exceptions": {},
+   "actions": {
+    "redirectTo": [
+     {
+      "emailAddress": {
+       "name": "cobros.brisa@outlook.example",
+       "address": "cobros.brisa@outlook.example"
+      }
+     }
+    ],
+    "stopProcessingRules": false
+   }
+  },
+  {
+   "id": "07b60418-82d5-56e6-920d-0d7d=",
+   "displayName": "Archivar facturas",
+   "sequence": 1,
+   "isEnabled": true,
+   "hasError": false,
+   "isReadOnly": false,
+   "conditions": {},
+   "exceptions": {},
+   "actions": {
+    "moveToFolder": "AAMkAGI2Facturas",
+    "stopProcessingRules": false
+   }
+  }
+ ]
+}

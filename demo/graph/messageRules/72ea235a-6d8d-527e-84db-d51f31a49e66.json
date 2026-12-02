@@ -1,0 +1,26 @@
+{
+ "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('72ea235a-6d8d-527e-84db-d51f31a49e66')/mailFolders('inbox')/messageRules",
+ "value": [
+  {
+   "id": "3e9b50c2-ad50-5cc8-90ef-2cc5=",
+   "displayName": "Avisos de citas a Paula",
+   "sequence": 1,
+   "isEnabled": true,
+   "hasError": false,
+   "isReadOnly": false,
+   "conditions": {},
+   "exceptions": {},
+   "actions": {
+    "forwardTo": [
+     {
+      "emailAddress": {
+       "name": "paula.navas@clinicadentalbrisa.example",
+       "address": "paula.navas@clinicadentalbrisa.example"
+      }
+     }
+    ],
+    "stopProcessingRules": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+# Declaraciones de la clínica (DEMO, inventadas). Con un cliente, cada respuesta lleva su adjunto (captura o exportación).
+# estado: cumple | parcial | no_cumple | sin_evidencia
+quien: "Ana Pérez, gerente (demo)"
+fecha: "2026-11-30"
+respuestas:
+  mfa_acceso_remoto: {estado: no_cumple, es: "El software dental se administra por escritorio remoto (RDP) directo, sin VPN ni MFA.", en: "The practice software is managed over direct RDP, with no VPN or MFA.", adjunto: null}
+  bajas: {estado: parcial, es: "Hay lista de baja, pero la cuenta de una recepcionista que salió en 2025 seguía con licencia hasta el mes pasado.", en: "There is a leaver checklist, but a receptionist who left in 2025 kept a license until last month.", adjunto: "lista-bajas.pdf"}
+  gestor_contrasenas: {estado: no_cumple, es: "Las contraseñas compartidas están en una hoja de cálculo.", en: "Shared passwords live in a spreadsheet.", adjunto: null}
+  filtro_correo: {estado: cumple, es: "Microsoft Defender para Office 365 Plan 1 incluido en Business Premium.", en: "Microsoft Defender for Office 365 Plan 1 included in Business Premium.", adjunto: "licencias-m365.png"}
+  edr: {estado: parcial, es: "Defender para Empresas en 15 de 18 equipos; faltan el PC de rayos X y dos portátiles.", en: "Defender for Business on 15 of 18 devices; the X-ray PC and two laptops are missing.", adjunto: "defender-dispositivos.csv"}
+  parcheo: {estado: parcial, es: "Windows Update automático en los puestos; el servidor se parchea a mano cada mes.", en: "Automatic Windows Update on workstations; the server is patched by hand monthly.", adjunto: null}
+  sin_soporte: {estado: no_cumple, es: "El PC del rayos X sigue con Windows 10 sin ESU (fin de soporte: 14 de octubre de 2025).", en: "The X-ray PC still runs Windows 10 without ESU (end of support: October 14, 2025).", adjunto: null}
+  cifrado: {estado: parcial, es: "BitLocker en 10 de 12 portátiles.", en: "BitLocker on 10 of 12 laptops.", adjunto: "bitlocker.csv"}
+  inventario: {estado: parcial, es: "Inventario en hoja de cálculo, actualizado en marzo.", en: "Spreadsheet inventory, last updated in March.", adjunto: "inventario.xlsx"}
+  acceso_proveedores: {estado: no_cumple, es: "El proveedor del software dental entra por RDP y el de informática por TeamViewer desatendido, ambos sin MFA.", en: "The practice-software vendor uses RDP and the IT provider unattended TeamViewer, both without MFA.", adjunto: null}
+  copias_frecuencia: {estado: cumple, es: "Copia diaria de la base de datos del software dental al NAS (Veeam).", en: "Daily backup of the practice database to the NAS (Veeam).", adjunto: "veeam-trabajos.png"}
+  copias_offline: {estado: no_cumple, es: "El NAS está en la misma red y dominio; no hay copia desconectada ni inmutable.", en: "The NAS sits on the same network and domain; no offline or immutable copy.", adjunto: null}
+  copias_cloud: {estado: no_cumple, es: "No hay copia del correo ni de OneDrive fuera de Microsoft.", en: "No backup of mail or OneDrive outside Microsoft.", adjunto: null}
+  formacion: {estado: no_cumple, es: "No hubo formación en los últimos 12 meses.", en: "No training in the last 12 months.", adjunto: null}
+  simulacion_phishing: {estado: no_cumple, es: "Nunca.", en: "Never.", adjunto: null}
+  plan_incidentes: {estado: no_cumple, es: "No hay plan escrito. Se entrega la plantilla de este paquete para completarla.", en: "No written plan. This pack's template is provided to complete.", adjunto: "plantillas/PLAN-RESPUESTA-INCIDENTES.md"}
+  verificacion_pagos: {estado: no_cumple, es: "Los cambios de cuenta de proveedores se aceptan por correo.", en: "Vendor bank changes are accepted by email.", adjunto: null}
+  contactos_incidente: {estado: parcial, es: "Se conoce el teléfono de la aseguradora; no el del abogado ni el del proveedor de respuesta.", en: "The insurer's number is known; counsel and the response firm are not.", adjunto: null}
+  datos_sensibles: {estado: cumple, es: "Unos 6.200 pacientes en el software dental (servidor local) y radiografías en el NAS.", en: "About 6,200 patients in the practice software (local server) and X-rays on the NAS.", adjunto: null}
+  proveedores_criticos: {estado: parcial, es: "Contrato con el proveedor del software dental; sin cláusulas de seguridad con el de informática.", en: "Contract with the practice-software vendor; no security clauses with the IT provider.", adjunto: null}

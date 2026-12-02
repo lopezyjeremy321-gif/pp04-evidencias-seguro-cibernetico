@@ -1,0 +1,142 @@
+{
+ "criterios": {
+  "detecta_3_usuarios_sin_mfa": true,
+  "detecta_admin_sin_mfa": true,
+  "detecta_2_reglas_de_reenvio_externo": true,
+  "mapea_al_menos_25_preguntas": true,
+  "ignora_deshabilitados_e_invitados": true
+ },
+ "demo": {
+  "empresa": "Clínica Dental Brisa (demo)",
+  "usuarios_activos": 18,
+  "sin_mfa": [
+   {
+    "usuario": "recepcion",
+    "admin": false
+   },
+   {
+    "usuario": "jose.ortiz",
+    "admin": false
+   },
+   {
+    "usuario": "mateo.gil",
+    "admin": false
+   },
+   {
+    "usuario": "it.externo",
+    "admin": true
+   }
+  ],
+  "reenvios_externos": [
+   {
+    "buzon": "facturacion",
+    "destino": "cobros.brisa@outlook.example",
+    "accion": "redirectTo"
+   },
+   {
+    "buzon": "recepcion",
+    "destino": "recepcion.brisa@gmail.example",
+    "accion": "forwardTo"
+   }
+  ],
+  "acceso_condicional": {
+   "security_defaults": false,
+   "mfa_todos": "enabledForReportingButNotEnforced",
+   "mfa_admins": "enabled",
+   "bloqueo_heredada": "disabled"
+  },
+  "externo": {
+   "spf": "ok",
+   "dmarc": "brecha",
+   "dkim": "brecha",
+   "tls": "brecha",
+   "puertos_riesgo": {
+    "3389": "RDP (escritorio remoto)"
+   },
+   "vulns_publicas": []
+  }
+ },
+ "cuestionario": {
+  "preguntas": 32,
+  "automaticas": 12,
+  "total": {
+   "cumple": 5,
+   "parcial": 11,
+   "no_cumple": 16,
+   "sin_evidencia": 0
+  },
+  "por_tema": {
+   "mfa": {
+    "cumple": 0,
+    "parcial": 1,
+    "no_cumple": 4,
+    "sin_evidencia": 0
+   },
+   "cuentas": {
+    "cumple": 0,
+    "parcial": 2,
+    "no_cumple": 1,
+    "sin_evidencia": 0
+   },
+   "correo": {
+    "cumple": 2,
+    "parcial": 1,
+    "no_cumple": 2,
+    "sin_evidencia": 0
+   },
+   "equipos": {
+    "cumple": 0,
+    "parcial": 4,
+    "no_cumple": 1,
+    "sin_evidencia": 0
+   },
+   "red": {
+    "cumple": 0,
+    "parcial": 1,
+    "no_cumple": 2,
+    "sin_evidencia": 0
+   },
+   "copias": {
+    "cumple": 2,
+    "parcial": 0,
+    "no_cumple": 2,
+    "sin_evidencia": 0
+   },
+   "personas": {
+    "cumple": 0,
+    "parcial": 0,
+    "no_cumple": 2,
+    "sin_evidencia": 0
+   },
+   "incidentes": {
+    "cumple": 0,
+    "parcial": 1,
+    "no_cumple": 2,
+    "sin_evidencia": 0
+   },
+   "datos": {
+    "cumple": 1,
+    "parcial": 1,
+    "no_cumple": 0,
+    "sin_evidencia": 0
+   }
+  }
+ },
+ "segundos_evaluacion": 0.45,
+ "externo_real": {
+  "dominio": "jeiperdservices.com",
+  "resumen": {
+   "spf": "ok",
+   "dmarc": "ok",
+   "dkim": "ok",
+   "tls": "ok",
+   "puertos_riesgo": {},
+   "vulns_publicas": []
+  },
+  "dmarc": {
+   "registro": "v=DMARC1; p=quarantine; rua=mailto:[oculto]",
+   "politica": "quarantine"
+  },
+  "fecha": "2026-12-02T10:47:56"
+ }
+}
