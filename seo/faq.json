@@ -23,6 +23,182 @@
     {
       "q": "Is Clínica Dental Brisa a real client?",
       "a": "No. The clinic, its users and its domain are invented and no real tenant was used; the live connectors are unit-tested but have not run against a real tenant yet."
+    },
+    {
+      "q": "What is a cyber insurance evidence pack, in plain terms?",
+      "a": "It is a PDF that takes each typical insurer question and shows the actual state, the evidence and the gap with its fix. It is built from read-only checks of Microsoft 365 or Google Workspace and of your domain."
+    },
+    {
+      "q": "Who is the cyber insurance evidence pack meant for?",
+      "a": "Businesses of 5 to 50 people, their IT providers and their insurance brokers. The typical case is a clinic manager renewing a policy who just received a long security questionnaire."
+    },
+    {
+      "q": "Which Microsoft 365 settings does the evidence check read?",
+      "a": "Who has MFA registered, who holds admin roles, conditional access policies and whether they are enforced, inbox forwarding rules, the outbound forwarding policy and audit logging."
+    },
+    {
+      "q": "Does the evidence pack work with Google Workspace or only with Microsoft 365?",
+      "a": "Both are supported: Microsoft 365 through a read-only Graph app and Google Workspace through a read-only Admin SDK token. Testing the Workspace connector on a test domain is still listed as pending."
+    },
+    {
+      "q": "Why does an MFA policy in report-only mode count as only partial?",
+      "a": "Report-only logs what the policy would do but does not enforce it, so people can still sign in without MFA. It is a common mistake, so the pack marks it partial instead of met."
+    },
+    {
+      "q": "Why is an admin without MFA flagged even when there is an MFA policy for admins?",
+      "a": "If the admin has no method registered, whoever has the password can register their own method first. The pack marks it as not met and suggests phishing-resistant MFA, such as a FIDO2 key or a passkey."
+    },
+    {
+      "q": "Why do forwarding rules to personal mailboxes matter for cyber insurance?",
+      "a": "They send company mail, possibly with patient or billing data, outside your control, and attackers often set them up after taking over a mailbox. The pack lists each rule it finds and where it forwards."
+    },
+    {
+      "q": "What is legacy authentication, and why should a small business block it?",
+      "a": "It covers older protocols such as POP, IMAP and basic SMTP that cannot ask for MFA, so a stolen password alone is enough to get in. The pack checks whether the policy that blocks them is turned on."
+    },
+    {
+      "q": "Does the evidence pack check SPF, DKIM and DMARC on my domain?",
+      "a": "Yes. It reads your public DNS records and reports whether DMARC is at quarantine or reject; a p=none policy shows as partial, with the steps to move forward."
+    },
+    {
+      "q": "How does the pack know if remote desktop is open to the internet without scanning me?",
+      "a": "It reads public data on exposed ports from Shodan InternetDB, so nothing is sent to your network. In the demo it found RDP open on port 3389."
+    },
+    {
+      "q": "What does the TLS check on my public site look for?",
+      "a": "It opens a normal TLS connection and reports the protocol version and when the certificate expires. In the demo the protocol was fine but the certificate expired in 17 days."
+    },
+    {
+      "q": "Which insurer questions are checked automatically and which ones do I answer myself?",
+      "a": "Of the 32 questions, 12 are checked automatically from the exports and external checks. The rest, such as EDR, backups, training and payment checks, are your statement with an attachment."
+    },
+    {
+      "q": "How does the report separate what was verified from what I declared?",
+      "a": "Each answer is labeled either checked automatically or client's statement, so your broker can see which evidence came straight from the systems."
+    },
+    {
+      "q": "Are the 32 questions copied from a specific insurer's form?",
+      "a": "No. They are my own wording of what small-business questionnaires usually ask, grouped by topic, and each insurer's form is mapped onto them."
+    },
+    {
+      "q": "What topics do the insurer questions in the pack cover?",
+      "a": "MFA, accounts, email, devices, network, backups, people, incidents and data: from admin accounts and patching to offline backups and confirming bank changes by phone."
+    },
+    {
+      "q": "What is a restore test, and how do I record one for the insurer?",
+      "a": "You restore real data from a backup and note what was restored, from which backup, how long it took and who checked it. In the demo, the practice database was restored in 47 minutes."
+    },
+    {
+      "q": "Why do cyber insurers ask about offline or immutable backups?",
+      "a": "Ransomware often tries to encrypt or delete backups it can reach on the same network. A copy off the network or on immutable storage survives that, so the pack marks a gap if your only copy sits on the same network."
+    },
+    {
+      "q": "Do I need a separate backup of Microsoft 365 mail and OneDrive files?",
+      "a": "The pack asks about it and marks a gap when mail and files have no backup outside Microsoft. The suggested fix is a Microsoft 365 backup service."
+    },
+    {
+      "q": "What does the incident response plan template include?",
+      "a": "Who decides and whom to call, step-by-step actions for ransomware and for a compromised mailbox or payment fraud, a payment verification rule and what to do afterward. It is meant to be printed and kept off the network."
+    },
+    {
+      "q": "Why should bank-detail changes be confirmed by phone?",
+      "a": "Payment fraud often starts with an email asking to change a vendor's bank account. A written rule to call a number you already had, never the one in the email, is a simple control questionnaires ask about."
+    },
+    {
+      "q": "What is EDR, and does the pack verify it on our devices?",
+      "a": "EDR, endpoint detection and response, watches devices for malicious behavior. Today the pack records it as your statement with an attachment; reading it directly from Defender for Business is pending."
+    },
+    {
+      "q": "Do you apply the fixes in our tenant, or just tell us what to change?",
+      "a": "The check is read-only, so each gap comes with a concrete fix that you or your IT provider apply, such as turning a policy from report-only to on or deleting a forwarding rule."
+    },
+    {
+      "q": "Can my IT provider resell the evidence pack under their own brand?",
+      "a": "Yes. MSPs get a white-label rate per tenant, and the pack is meant to reach clients through their IT provider or broker."
+    },
+    {
+      "q": "Why is the evidence pack not sold cold to businesses?",
+      "a": "It needs a tenant admin to consent to a read-only app, so it works best as a second step introduced by someone the business already trusts, such as its IT provider or broker."
+    },
+    {
+      "q": "Where are the credentials for the read-only app kept?",
+      "a": "In a local .env file, never in the repository, and client data stays out of git."
+    },
+    {
+      "q": "Can we remove the read-only access once the evidence pack is done?",
+      "a": "Yes. Your admin can withdraw consent for the app from the admin center whenever they choose; the delivered report does not depend on keeping that access."
+    },
+    {
+      "q": "Will the evidence check change any setting in our Microsoft 365 tenant?",
+      "a": "No. The connectors only send GET requests and the Exchange export only runs Get-* cmdlets, and the unit tests check that the connector never sends anything else."
+    },
+    {
+      "q": "What does our admin actually have to do for the Microsoft 365 check?",
+      "a": "Approve the read-only Graph app and run the Exchange export script, which only uses Get-* cmdlets. Everything else is read from the cloud tenant and from public domain data."
+    },
+    {
+      "q": "Can I see a sample evidence pack before ordering one?",
+      "a": "Yes. The page has the demo clinic's pack as PDFs in English and Spanish, the incident plan template and a 70-second video."
+    },
+    {
+      "q": "Has the domain check been tried on a real domain?",
+      "a": "Yes, on jeiperdservices.com, Jeremy's own domain: SPF, DKIM and TLS were fine, DMARC was at quarantine and no risky ports were open."
+    },
+    {
+      "q": "What did the demo find in the invented dental clinic's tenant?",
+      "a": "4 of 18 active users without MFA, one of them a global admin, 2 rules forwarding to personal mailboxes, MFA for all only in report mode and RDP open. Result: 5 questions met, 11 partial and 16 not met."
+    },
+    {
+      "q": "Are disabled accounts and guest users counted as missing MFA?",
+      "a": "No. Disabled accounts and guests are ignored, so they do not inflate the count of users without MFA."
+    },
+    {
+      "q": "Does the pack record how many patient or personal records we store?",
+      "a": "Yes, as your statement: how many personal or health records you hold and where. In the demo, about 6,200 patients in the practice software on a local server."
+    },
+    {
+      "q": "What does the pack say about an old Windows 10 PC running medical equipment?",
+      "a": "It is flagged as a system past vendor support if it has no extended updates. The suggested fix is to buy ESU or isolate the device on its own network with no internet."
+    },
+    {
+      "q": "How does vendor remote access show up in the evidence pack?",
+      "a": "You state how vendors connect. In the demo, direct RDP and unattended TeamViewer without MFA were marked not met, with the fix of a tool that has MFA and records sessions."
+    },
+    {
+      "q": "Is the evidence pack code open source?",
+      "a": "Yes, the code is published on GitHub under the MIT license."
+    },
+    {
+      "q": "Is the evidence pack in English and Spanish?",
+      "a": "Yes. You get the pack in both languages, and the incident plan template is bilingual too."
+    },
+    {
+      "q": "How do I order an evidence pack, and what time zone do you work in?",
+      "a": "Book a 15-minute call from the page or write to jeremy@jeiperdservices.com. I work from the Dominican Republic, UTC-4."
+    },
+    {
+      "q": "Can I cancel the evidence pack after paying?",
+      "a": "Yes. If you cancel before work starts you get back what you paid minus payment processor fees; once work has started, the work done up to that day is charged."
+    },
+    {
+      "q": "What happens to our tenant data after the pack is delivered?",
+      "a": "It is used only for the agreed work, never published or kept in public repositories, and deleted 30 days after the work ends unless you ask otherwise in writing."
+    },
+    {
+      "q": "Will an evidence pack lower my cyber insurance premium?",
+      "a": "Nobody can promise that; the premium is the insurer's decision. The pack documents your technical state on a date so you and your broker answer the questionnaire with evidence."
+    },
+    {
+      "q": "What if I already ticked yes on a question where the setting is only partial?",
+      "a": "That is the case the pack is built to catch, since a wrong answer can cost more than the gap itself. Talk to your broker about how to correct it; this is not insurance or legal advice."
+    },
+    {
+      "q": "Has an insurance broker reviewed the 32 questions?",
+      "a": "Not yet. Having a broker or an MSP check that the questions match the forms they see is listed as pending in the repository."
+    },
+    {
+      "q": "How long does it take to fix the users without MFA?",
+      "a": "In the demo's fix list, registering Microsoft Authenticator takes about 15 minutes per user, done in person. The policy is switched on after everyone has registered."
     }
   ],
   "/es/": [
@@ -49,6 +225,182 @@
     {
       "q": "¿Clínica Dental Brisa es un cliente real?",
       "a": "No. La clínica, sus usuarios y su dominio son inventados y no se usó ningún inquilino real; los conectores en vivo tienen pruebas unitarias, pero todavía no se han ejecutado contra un inquilino real."
+    },
+    {
+      "q": "¿Qué es un paquete de evidencias para el seguro cibernético, dicho en simple?",
+      "a": "Es un PDF que toma cada pregunta típica de la aseguradora y muestra el estado real, la evidencia y la brecha con su arreglo. Se arma con comprobaciones de solo lectura de Microsoft 365 o Google Workspace y de su dominio."
+    },
+    {
+      "q": "¿Para quién es el paquete de evidencias del seguro cibernético?",
+      "a": "Para empresas de 5 a 50 personas, sus proveedores de informática y sus corredores de seguros. El caso típico es el gerente de una clínica que renueva la póliza y acaba de recibir un cuestionario de seguridad largo."
+    },
+    {
+      "q": "¿Qué configuración de Microsoft 365 lee la revisión de evidencias?",
+      "a": "Quién tiene MFA registrado, quién tiene roles de administrador, las políticas de acceso condicional y si están aplicadas, las reglas de reenvío de los buzones, la política de reenvío saliente y el registro de auditoría."
+    },
+    {
+      "q": "¿El paquete de evidencias funciona con Google Workspace o solo con Microsoft 365?",
+      "a": "Con los dos: Microsoft 365 mediante una aplicación de Graph de solo lectura y Google Workspace mediante un token de solo lectura del Admin SDK. Probar el conector de Workspace con un dominio de prueba sigue pendiente."
+    },
+    {
+      "q": "¿Por qué una política de MFA en modo informe cuenta solo como parcial?",
+      "a": "El modo informe registra lo que haría la política pero no la aplica, así que la gente puede seguir entrando sin MFA. Es un error común, por eso el paquete lo marca como parcial y no como cumple."
+    },
+    {
+      "q": "¿Por qué se marca un administrador sin MFA aunque exista una política de MFA para administradores?",
+      "a": "Si el administrador no tiene ningún método registrado, quien tenga la contraseña puede registrar el suyo primero. El paquete lo marca como no cumple y propone MFA resistente al phishing, como una llave FIDO2 o una passkey."
+    },
+    {
+      "q": "¿Por qué importan al seguro las reglas que reenvían correo a buzones personales?",
+      "a": "Sacan correo de la empresa, quizá con datos de pacientes o de cobros, fuera de su control, y los atacantes suelen crearlas tras tomar un buzón. El paquete lista cada regla encontrada y a dónde reenvía."
+    },
+    {
+      "q": "¿Qué es la autenticación heredada y por qué una pyme debería bloquearla?",
+      "a": "Son protocolos antiguos como POP, IMAP y SMTP básico que no pueden pedir MFA, así que basta una contraseña robada para entrar. El paquete comprueba si la política que los bloquea está encendida."
+    },
+    {
+      "q": "¿El paquete de evidencias revisa SPF, DKIM y DMARC de mi dominio?",
+      "a": "Sí. Lee sus registros DNS públicos e indica si DMARC está en cuarentena o rechazo; una política p=none aparece como parcial, con los pasos para avanzar."
+    },
+    {
+      "q": "¿Cómo sabe el paquete si el escritorio remoto está abierto a internet sin escanearme?",
+      "a": "Consulta datos públicos de puertos expuestos en Shodan InternetDB, así que no se envía nada a su red. En la demo encontró RDP abierto en el puerto 3389."
+    },
+    {
+      "q": "¿Qué revisa la comprobación de TLS de mi sitio público?",
+      "a": "Abre una conexión TLS normal e informa de la versión del protocolo y de cuántos días de validez le quedan a la credencial TLS del sitio. En la demo el protocolo estaba bien, pero solo le quedaban 17 días."
+    },
+    {
+      "q": "¿Qué preguntas de la aseguradora se comprueban solas y cuáles respondo yo?",
+      "a": "De las 32 preguntas, 12 se comprueban de forma automática con las exportaciones y las comprobaciones externas. El resto, como EDR, copias, formación y verificación de pagos, es su declaración con un adjunto."
+    },
+    {
+      "q": "¿Cómo distingue el informe lo comprobado de lo que yo declaré?",
+      "a": "Cada respuesta lleva la etiqueta comprobado de forma automática o declaración del cliente, para que su corredor vea qué evidencia salió directamente de los sistemas."
+    },
+    {
+      "q": "¿Las 32 preguntas están copiadas del formulario de una aseguradora concreta?",
+      "a": "No. Son una redacción propia de lo que suelen preguntar los cuestionarios para pymes, agrupada por temas, y el formulario de cada aseguradora se relaciona con ellas."
+    },
+    {
+      "q": "¿Qué temas cubren las preguntas de la aseguradora en el paquete?",
+      "a": "MFA, cuentas, correo, equipos, red, copias, personas, incidentes y datos: desde las cuentas de administrador y los parches hasta las copias desconectadas y la confirmación telefónica de cambios bancarios."
+    },
+    {
+      "q": "¿Qué es una prueba de restauración y cómo la registro para la aseguradora?",
+      "a": "Se restauran datos reales desde una copia y se anota qué se restauró, de qué copia, cuánto tardó y quién lo comprobó. En la demo, la base de datos del software de la clínica se restauró en 47 minutos."
+    },
+    {
+      "q": "¿Por qué las aseguradoras preguntan por copias desconectadas o inmutables?",
+      "a": "El ransomware suele intentar cifrar o borrar las copias que alcanza en la misma red. Una copia fuera de la red o en almacenamiento inmutable sobrevive a eso, así que el paquete marca brecha si su única copia está en la misma red."
+    },
+    {
+      "q": "¿Necesito una copia aparte del correo y los archivos de OneDrive de Microsoft 365?",
+      "a": "El paquete lo pregunta y marca una brecha cuando el correo y los archivos no tienen copia fuera de Microsoft. El arreglo propuesto es un servicio de copias para Microsoft 365."
+    },
+    {
+      "q": "¿Qué incluye la plantilla del plan de respuesta a incidentes?",
+      "a": "Quién decide y a quién llamar, pasos para ransomware y para correo comprometido o fraude de pagos, una regla de verificación de pagos y qué hacer después. Está pensada para imprimirla y guardarla fuera de la red."
+    },
+    {
+      "q": "¿Por qué hay que confirmar por teléfono los cambios de cuenta bancaria?",
+      "a": "El fraude de pagos suele empezar con un correo que pide cambiar la cuenta de un proveedor. Una regla escrita de llamar a un número que ya tenía, nunca al del correo, es un control sencillo que los cuestionarios preguntan."
+    },
+    {
+      "q": "¿Qué es un EDR y el paquete comprueba que lo tengamos en los equipos?",
+      "a": "Un EDR, detección y respuesta en equipos, vigila los dispositivos en busca de comportamiento malicioso. Hoy el paquete lo registra como su declaración con adjunto; leerlo directamente de Defender for Business está pendiente."
+    },
+    {
+      "q": "¿Ustedes aplican los arreglos en nuestro inquilino o solo nos dicen qué cambiar?",
+      "a": "La revisión es de solo lectura, así que cada brecha trae un arreglo concreto que aplica usted o su proveedor de informática, como pasar una política de modo informe a activada o borrar una regla de reenvío."
+    },
+    {
+      "q": "¿Mi proveedor de informática puede revender el paquete de evidencias con su marca?",
+      "a": "Sí. Los MSP tienen una tarifa de marca blanca por inquilino, y el paquete está pensado para llegar a los clientes a través de su proveedor de informática o su corredor."
+    },
+    {
+      "q": "¿Por qué el paquete de evidencias no se vende en frío a las empresas?",
+      "a": "Necesita que un administrador del inquilino apruebe una aplicación de solo lectura, así que funciona mejor como segundo paso, presentado por alguien de confianza como su proveedor de informática o su corredor."
+    },
+    {
+      "q": "¿Dónde se guardan las credenciales de la aplicación de solo lectura?",
+      "a": "En un archivo .env local, nunca en el repositorio, y los datos del cliente se quedan fuera de git."
+    },
+    {
+      "q": "¿Podemos quitar el acceso de solo lectura cuando el paquete esté terminado?",
+      "a": "Sí. Su administrador puede retirar el consentimiento de la aplicación desde el centro de administración cuando quiera; el informe entregado no depende de mantener ese acceso."
+    },
+    {
+      "q": "¿La revisión de evidencias cambia algún ajuste de nuestro Microsoft 365?",
+      "a": "No. Los conectores solo envían peticiones GET y la exportación de Exchange solo ejecuta cmdlets Get-*, y las pruebas unitarias comprueban que el conector nunca envía otra cosa."
+    },
+    {
+      "q": "¿Qué tiene que hacer exactamente nuestro administrador para la revisión de Microsoft 365?",
+      "a": "Aprobar la aplicación de Graph de solo lectura y ejecutar el script de exportación de Exchange, que solo usa cmdlets Get-*. Todo lo demás se lee del inquilino en la nube y de los datos públicos del dominio."
+    },
+    {
+      "q": "¿Puedo ver un paquete de evidencias de ejemplo antes de pedir uno?",
+      "a": "Sí. La página tiene el paquete de la clínica de la demo en PDF en español e inglés, la plantilla del plan de incidentes y un video de 70 segundos."
+    },
+    {
+      "q": "¿La comprobación del dominio se ha probado con un dominio real?",
+      "a": "Sí, con jeiperdservices.com, el dominio de Jeremy: SPF, DKIM y TLS estaban bien, DMARC estaba en cuarentena y no había puertos de riesgo abiertos."
+    },
+    {
+      "q": "¿Qué encontró la demo en el inquilino de la clínica dental inventada?",
+      "a": "4 de 18 usuarios activos sin MFA, uno de ellos administrador global, 2 reglas que reenvían a buzones personales, MFA para todos solo en modo informe y RDP abierto. Resultado: 5 preguntas cumplen, 11 parcial y 16 no cumplen."
+    },
+    {
+      "q": "¿Las cuentas deshabilitadas y los invitados cuentan como usuarios sin MFA?",
+      "a": "No. Las cuentas deshabilitadas y los invitados se ignoran, así que no inflan el número de usuarios sin MFA."
+    },
+    {
+      "q": "¿El paquete registra cuántos datos de pacientes o personales guardamos?",
+      "a": "Sí, como declaración suya: cuántos registros personales o de salud tiene y dónde. En la demo, unos 6.200 pacientes en el software de la clínica, en un servidor local."
+    },
+    {
+      "q": "¿Qué dice el paquete de un PC viejo con Windows 10 que maneja un equipo médico?",
+      "a": "Se marca como sistema sin soporte del fabricante si no tiene actualizaciones extendidas. El arreglo propuesto es comprar ESU o aislar el equipo en su propia red sin internet."
+    },
+    {
+      "q": "¿Cómo aparece en el paquete el acceso remoto de los proveedores?",
+      "a": "Usted declara cómo se conectan. En la demo, el RDP directo y el TeamViewer desatendido sin MFA salieron como no cumple, con el arreglo de usar una herramienta con MFA y sesiones grabadas."
+    },
+    {
+      "q": "¿El código del paquete de evidencias es abierto?",
+      "a": "Sí, el código está publicado en GitHub con licencia MIT."
+    },
+    {
+      "q": "¿El paquete de evidencias viene en español y en inglés?",
+      "a": "Sí. Recibe el paquete en los dos idiomas, y la plantilla del plan de incidentes también es bilingüe."
+    },
+    {
+      "q": "¿Cómo pido un paquete de evidencias y en qué zona horaria trabajas?",
+      "a": "Reserve una llamada de 15 minutos desde la página o escriba a jeremy@jeiperdservices.com. Trabajo desde la República Dominicana, UTC-4."
+    },
+    {
+      "q": "¿Puedo cancelar el paquete de evidencias después de pagar?",
+      "a": "Sí. Si cancela antes de empezar el trabajo se devuelve lo pagado menos las comisiones del procesador de pago; una vez empezado, se cobra el trabajo hecho hasta ese día."
+    },
+    {
+      "q": "¿Qué pasa con los datos de nuestro inquilino después de entregar el paquete?",
+      "a": "Se usan solo para el trabajo acordado, no se publican ni se guardan en repositorios públicos, y se borran 30 días después de terminar salvo que pida otra cosa por escrito."
+    },
+    {
+      "q": "¿Un paquete de evidencias me baja la prima del seguro cibernético?",
+      "a": "Nadie puede prometer eso; la prima la decide la aseguradora. El paquete documenta su estado técnico en una fecha para que usted y su corredor respondan el cuestionario con evidencia."
+    },
+    {
+      "q": "¿Qué hago si ya marqué sí en una pregunta donde el ajuste es solo parcial?",
+      "a": "Es justo el caso que el paquete busca detectar, porque una respuesta equivocada puede costar más que la brecha. Hable con su corredor sobre cómo corregirla; esto no es asesoría de seguros ni legal."
+    },
+    {
+      "q": "¿Algún corredor de seguros ha revisado las 32 preguntas?",
+      "a": "Todavía no. Que un corredor o un MSP confirme que las preguntas coinciden con los formularios que ven figura como pendiente en el repositorio."
+    },
+    {
+      "q": "¿Cuánto se tarda en arreglar a los usuarios sin MFA?",
+      "a": "En la lista de arreglos de la demo, registrar Microsoft Authenticator lleva unos 15 minutos por usuario, en persona. La política se activa cuando todos se han registrado."
     }
   ]
 }
