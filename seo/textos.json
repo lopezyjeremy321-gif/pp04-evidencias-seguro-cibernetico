@@ -1,10 +1,10 @@
 {
   "/": {
-    "title": "Cyber insurance evidence pack for Microsoft 365 and Google",
-    "description": "Answer your cyber insurance questionnaire with evidence: read-only checks of MFA, admins and forwarding, a restore test and an incident plan. From US$600."
+    "title": "Cyber insurance evidence for Microsoft 365 users | Jeiperd",
+    "description": "Answer your cyber insurance questionnaire with evidence: read-only checks of MFA, admins and forwarding, and an incident plan. From US$600. Ask by email."
   },
   "/es/": {
-    "title": "Evidencias para el seguro cibernético en Microsoft 365",
-    "description": "Responda el cuestionario del seguro cibernético con evidencia: MFA, administradores y reenvíos en solo lectura, y plan de incidentes. Desde US$600."
+    "title": "Evidencias del seguro cibernético para M365 | Jeiperd",
+    "description": "Responda el cuestionario del seguro cibernético con pruebas: MFA, administradores y reenvíos (solo lectura) y plan de incidentes. Desde US$600. Escríbame."
   }
 }

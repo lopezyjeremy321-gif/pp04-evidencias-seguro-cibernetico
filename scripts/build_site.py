@@ -18,10 +18,10 @@ E = html.escape
 T = {
     "en": {
         "path": "/", "other": "/es/", "other_label": "Español",
-        "title": "Cyber insurance readiness evidence pack (Microsoft 365 / Google Workspace, read-only) · PP04",
-        "desc": "Answer your cyber insurance questionnaire with evidence: read-only checks of MFA, admins, mail forwarding and audit logs in Microsoft 365 or Google Workspace, external domain checks, a restore-test record and an incident response plan, in English and Spanish.",
+        "title": "Cyber insurance evidence for Microsoft 365 users | Jeiperd",
+        "desc": "Answer your cyber insurance questionnaire with evidence: read-only checks of MFA, admins and forwarding, and an incident plan. From US$600. Ask by email.",
         "skip": "Skip to content", "tag": "PP04 · Insurance evidence", "chip": "Read-only · Microsoft 365 · Google Workspace",
-        "h1": "Your cyber insurance renewal asks 40 questions. Answer them with evidence.",
+        "h1": "Cyber insurance evidence pack for Microsoft 365 and Google Workspace",
         "hero": "For 5–50-person businesses, their IT providers and insurance brokers: read-only checks of Microsoft 365 or Google Workspace and of your domain, mapped to the questions insurers ask, with the gap and the fix for each one. In English and Spanish.",
         "cta": "Ask about an evidence pack",
         "why_h": "Why it matters",
@@ -31,7 +31,7 @@ T = {
         "res_h": "Demo: “Clínica Dental Brisa (demo)”",
         "res_p": "A synthetic Microsoft 365 tenant for an invented Florida dental clinic with 18 users, exported in the real Graph and Exchange Online formats. Seeded on purpose: users without MFA, an admin without MFA, forwarding to personal mailboxes, MFA for all only in report mode, RDP open to the internet. Figures from verificacion/resultados.json.",
         "stats": ["users without MFA found (1 is a global admin)", "rules forwarding mail to external mailboxes", "insurer questions mapped to evidence", "acceptance criteria met"],
-        "tbl": "Questionnaire → actual state → evidence → fix", "th": ["No.", "Question", "Status", "Evidence", "Fix"],
+        "tbl": "Each questionnaire item with its current state, evidence and fix", "th": ["No.", "Question", "Status", "Evidence", "Fix"],
         "est": {"cumple": "Meets", "parcial": "Partial", "no_cumple": "Does not meet", "sin_evidencia": "No evidence"},
         "todas": "All", "filtro": "Showing {n} questions", "auto": "checked automatically", "manual": "client's statement",
         "dl_h": "Downloads", "dl": [("informes/paquete_en.pdf", "Evidence pack, English (PDF)"), ("informes/paquete_es.pdf", "Evidence pack, Spanish (PDF)"),
@@ -54,10 +54,10 @@ T = {
     },
     "es": {
         "path": "/es/", "other": "/", "other_label": "English",
-        "title": "Paquete de evidencias para el seguro cibernético (Microsoft 365 / Google Workspace, solo lectura) · PP04",
-        "desc": "Responda el cuestionario del seguro cibernético con evidencia: comprobaciones de solo lectura de MFA, administradores, reenvíos y auditoría en Microsoft 365 o Google Workspace, revisión externa del dominio, registro de prueba de restauración y plan de respuesta a incidentes, en español e inglés.",
+        "title": "Evidencias del seguro cibernético para M365 | Jeiperd",
+        "desc": "Responda el cuestionario del seguro cibernético con pruebas: MFA, administradores y reenvíos (solo lectura) y plan de incidentes. Desde US$600. Escríbame.",
         "skip": "Saltar al contenido", "tag": "PP04 · Evidencias para el seguro", "chip": "Solo lectura · Microsoft 365 · Google Workspace",
-        "h1": "La renovación de su seguro cibernético trae 40 preguntas. Respóndalas con evidencia.",
+        "h1": "Paquete de evidencias del seguro cibernético para Microsoft 365 y Google Workspace",
         "hero": "Para empresas de 5 a 50 personas, sus proveedores de informática y sus corredores de seguros: comprobaciones de solo lectura de Microsoft 365 o Google Workspace y del dominio, relacionadas con las preguntas que hacen las aseguradoras, con la brecha y el arreglo de cada una. En español e inglés.",
         "cta": "Pregunte por un paquete de evidencias",
         "why_h": "Por qué importa",
@@ -67,7 +67,7 @@ T = {
         "res_h": "Demo: «Clínica Dental Brisa (demo)»",
         "res_p": "Un inquilino de Microsoft 365 sintético de una clínica dental inventada en Florida, con 18 usuarios, exportado en los formatos reales de Graph y Exchange Online. Sembrado a propósito: usuarios sin MFA, un administrador sin MFA, reenvíos a buzones personales, MFA para todos solo en modo informe y RDP abierto a Internet. Cifras de verificacion/resultados.json.",
         "stats": ["usuarios sin MFA detectados (1 es administrador global)", "reglas que reenvían correo a buzones externos", "preguntas de aseguradora con su evidencia", "criterios de aceptación cumplidos"],
-        "tbl": "Cuestionario → estado real → evidencia → arreglo", "th": ["N.º", "Pregunta", "Estado", "Evidencia", "Arreglo"],
+        "tbl": "Cada pregunta del cuestionario con su estado actual, evidencia y arreglo", "th": ["N.º", "Pregunta", "Estado", "Evidencia", "Arreglo"],
         "est": {"cumple": "Cumple", "parcial": "Parcial", "no_cumple": "No cumple", "sin_evidencia": "Sin evidencia"},
         "todas": "Todas", "filtro": "Mostrando {n} preguntas", "auto": "comprobado de forma automática", "manual": "declaración del cliente",
         "dl_h": "Descargas", "dl": [("informes/paquete_es.pdf", "Paquete de evidencias en español (PDF)"), ("informes/paquete_en.pdf", "Paquete de evidencias en inglés (PDF)"),
@@ -118,7 +118,7 @@ def page(lang: str, res: dict, filas: list[dict]) -> str:
 <link rel="stylesheet" href="/site.css"><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head>
 <body><a class="skip" href="#main">{t["skip"]}</a>
 <header class="hallmark"><div class="bar"><span class="tag"><span class="sello" aria-hidden="true"></span>{t["tag"]}</span><a href="{t["other"]}" hreflang="{"es" if lang == "en" else "en"}" lang="{"es" if lang == "en" else "en"}">{t["other_label"]}</a></div>
-<div class="hero"><span class="chip">{t["chip"]}</span><h1>{t["h1"]}</h1><p>{E(t["hero"])}</p>
+<div class="hero"><h1>{t["h1"]}</h1><p>{E(t["hero"])}</p>
 <p><a class="cta" href="mailto:{MAIL}?subject={"Insurance%20evidence%20pack" if lang == "en" else "Paquete%20de%20evidencias"}">{t["cta"]}</a></p></div></header>
 <main id="main" class="wrap">
 <section aria-labelledby="h-why"><h2 id="h-why">{t["why_h"]}</h2><ul class="note">{"".join(f"<li>{E(x)}</li>" for x in t["why"])}</ul></section>
@@ -129,7 +129,7 @@ def page(lang: str, res: dict, filas: list[dict]) -> str:
 <h3 class="h-sub">{t["real_h"]}</h3><p>{E(real)}</p></section>
 <section aria-labelledby="h-how"><h2 id="h-how">{t["how_h"]}</h2><ol class="steps">{"".join(f"<li>{E(x)}</li>" for x in t["steps"])}</ol>
 <h3 class="h-sub">{t["who_h"]}</h3><p>{E(t["who"])}</p></section>
-<section aria-labelledby="h-price"><h2 id="h-price">{t["price_h"]}</h2><p>{E(t["price"])}</p><p><a class="cta" href="{CAL}">{t["book"]}</a></p></section>
+<section aria-labelledby="h-price"><h2 id="h-price">{t["price_h"]}</h2><p>{E(t["price"])}</p><p><a class="link-sec" href="{CAL}">{t["book"]}</a></p></section>
 <section aria-labelledby="h-note"><h2 id="h-note">{t["note_h"]}</h2><ul class="note">{"".join(f"<li>{E(x)}</li>" for x in t["notes"])}</ul><p><a href="{REPO}">GitHub</a></p></section>
 </main><footer class="wrap"><p>{t["foot"]} · <a href="mailto:{MAIL}">{MAIL}</a></p></footer><script src="/visor.js" defer></script></body></html>
 """
