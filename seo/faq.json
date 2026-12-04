@@ -1,0 +1,54 @@
+{
+  "/": [
+    {
+      "q": "How much does a cyber insurance evidence pack cost for a small business?",
+      "a": "From US$600 for up to 50 users, including the restore-test guide and the incident plan template filled in with you. MSPs get a white-label rate per tenant."
+    },
+    {
+      "q": "Does the evidence check need write access to our Microsoft 365 or Google Workspace?",
+      "a": "No. Your admin approves a read-only app (Microsoft Graph) or token (Google Admin SDK), Exchange settings are exported with Get-* cmdlets only, and no permission that writes is ever used."
+    },
+    {
+      "q": "What do I need to provide for the cyber insurance evidence pack besides admin consent?",
+      "a": "A recorded restore test and answers to what can't be read automatically, such as EDR, backups, training and payments, each with an attachment."
+    },
+    {
+      "q": "Will the evidence pack make sure my cyber insurance claim is covered?",
+      "a": "No. It is not insurance advice and it does not promise coverage; it documents the technical state on a date, and what to answer is your decision with your broker."
+    },
+    {
+      "q": "Does the domain check scan my network for open ports?",
+      "a": "No. The external checks of SPF, DKIM, DMARC, TLS and exposed ports are passive and use public data; nothing is scanned."
+    },
+    {
+      "q": "Is Clínica Dental Brisa a real client?",
+      "a": "No. The clinic, its users and its domain are invented and no real tenant was used; the live connectors are unit-tested but have not run against a real tenant yet."
+    }
+  ],
+  "/es/": [
+    {
+      "q": "¿Cuánto cuesta un paquete de evidencias para el seguro cibernético de una empresa pequeña?",
+      "a": "Desde US$600 hasta 50 usuarios, con la guía de la prueba de restauración y la plantilla del plan de incidentes rellenada con usted. Los MSP tienen una tarifa de marca blanca por inquilino."
+    },
+    {
+      "q": "¿La revisión de evidencias necesita permisos de escritura en nuestro Microsoft 365 o Google Workspace?",
+      "a": "No. Su administrador aprueba una aplicación de solo lectura (Microsoft Graph) o un token (Google Admin SDK), la configuración de Exchange se exporta solo con cmdlets Get-* y nunca se usa un permiso que escriba."
+    },
+    {
+      "q": "¿Qué tengo que aportar para el paquete de evidencias del seguro cibernético además del consentimiento del administrador?",
+      "a": "Una prueba de restauración registrada y las respuestas a lo que no se puede leer de forma automática, como EDR, copias, formación y pagos, cada cosa con su adjunto."
+    },
+    {
+      "q": "¿El paquete de evidencias asegura que el seguro cubra mi siniestro cibernético?",
+      "a": "No. No es asesoría de seguros ni promete cobertura; documenta el estado técnico en una fecha, y qué responder lo decide usted con su corredor."
+    },
+    {
+      "q": "¿La comprobación del dominio escanea mi red en busca de puertos abiertos?",
+      "a": "No. Las comprobaciones externas de SPF, DKIM, DMARC, TLS y puertos expuestos son pasivas y usan datos públicos; no se escanea nada."
+    },
+    {
+      "q": "¿Clínica Dental Brisa es un cliente real?",
+      "a": "No. La clínica, sus usuarios y su dominio son inventados y no se usó ningún inquilino real; los conectores en vivo tienen pruebas unitarias, pero todavía no se han ejecutado contra un inquilino real."
+    }
+  ]
+}
